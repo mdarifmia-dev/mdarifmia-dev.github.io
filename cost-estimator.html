@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Cost Estimator — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f1f5f9; display: flex; flex-direction: column; min-height: 100vh; }
+  nav {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 16px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo { font-size: 22px; font-weight: 700; color: #38bdf8; }
+  nav a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid #38bdf8; padding: 8px 16px; border-radius: 6px; transition: 0.3s; }
+  nav a:hover { background: #38bdf8; color: #0f172a; }
+  .main-wrap { flex: 1; display: flex; justify-content: center; align-items: center; padding: 40px 20px; }
+  .estimator { background: #ffffff; padding: 35px; border-radius: 16px; max-width: 460px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+  h2 { color: #0f172a; text-align: center; margin-bottom: 8px; }
+  p.sub { color: #64748b; text-align: center; font-size: 14px; margin-bottom: 24px; }
+  label { display: block; font-weight: 600; color: #334155; margin-bottom: 8px; margin-top: 16px; }
+  select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 15px; }
+  .check-group { display: flex; align-items: center; gap: 10px; margin-top: 14px; color: #334155; font-size: 15px; }
+  .total-box { background: #eff6ff; border: 2px solid #2563eb; border-radius: 12px; padding: 20px; text-align: center; margin-top: 25px; }
+  .total-box span { display: block; font-size: 14px; color: #1e40af; font-weight: 600; margin-bottom: 4px; }
+  .total-box strong { font-size: 38px; color: #2563eb; }
+  .quote-form { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .quote-form input { padding: 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+  .quote-form button { background: #2563eb; color: #ffffff; border: none; padding: 13px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .quote-form button:hover { background: #1d4ed8; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 20px; font-size: 14px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <a href="index.html">← Back to Portfolio</a>
+  </nav>
+
+  <div class="main-wrap">
+    <div class="estimator">
+      <h2>Instant Website Cost Estimator</h2>
+      <p class="sub">Select your project requirements to see an instant quote</p>
+
+      <label for="pages">Number of Pages:</label>
+      <select id="pages" onchange="calculateCost()">
+        <option value="80">1 – 3 Pages (Startup Site — $80)</option>
+        <option value="150">4 – 7 Pages (Business Site — $150)</option>
+        <option value="250">8 – 12 Pages (Corporate Site — $250)</option>
+      </select>
+
+      <div class="check-group">
+        <input type="checkbox" id="ecom" onchange="calculateCost()">
+        <label for="ecom" style="margin:0;">Add WooCommerce Online Store (+$100)</label>
+      </div>
+
+      <div class="check-group">
+        <input type="checkbox" id="seo" onchange="calculateCost()">
+        <label for="seo" style="margin:0;">On-Page SEO &amp; Speed Optimization (+$40)</label>
+      </div>
+
+      <div class="total-box">
+        <span>Estimated Project Cost</span>
+        <strong id="total">$80</strong>
+      </div>
+
+      <form class="quote-form" onsubmit="sendQuote(event)">
+        <input type="text" id="clientName" placeholder="Your Name" required>
+        <input type="email" id="clientEmail" placeholder="Your Email Address" required>
+        <button type="submit">Request This Quote</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress &amp; WooCommerce Developer. All Rights Reserved.
+  </footer>
+
+  <script>
+    function calculateCost() {
+      let base = parseInt(document.getElementById('pages').value);
+      if (document.getElementById('ecom').checked) base += 100;
+      if (document.getElementById('seo').checked) base += 40;
+      document.getElementById('total').innerText = '$' + base;
+    }
+
+    function sendQuote(e) {
+      e.preventDefault();
+      let name = document.getElementById('clientName').value;
+      let total = document.getElementById('total').innerText;
+      alert('Thank you, ' + name + '! Your custom quote request for ' + total + ' has been sent to Md. Arif Mia.');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

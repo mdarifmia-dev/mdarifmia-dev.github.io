@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Packages - Md. Arif Mia</title>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #ffffff;
+            margin: 0;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        h1 { font-size: 2.2rem; margin-bottom: 10px; }
+        p.subtitle { color: #94a3b8; margin-bottom: 40px; }
+        .pricing-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+        .plan-card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 30px 25px;
+            width: 260px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .plan-card.popular {
+            border: 2px solid #10b981;
+            transform: scale(1.03);
+        }
+        .plan-name { font-size: 1.4rem; color: #38bdf8; margin-bottom: 10px; }
+        .price { font-size: 2.5rem; font-weight: bold; margin: 15px 0; color: #10b981; }
+        ul { list-style: none; padding: 0; margin: 20px 0; text-align: left; }
+        ul li { padding: 8px 0; border-bottom: 1px solid #334155; color: #cbd5e1; }
+        .btn {
+            display: block;
+            background-color: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            font-size: 1rem;
+        }
+        .btn:hover { background-color: #1d4ed8; }
+        .order-box {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px;
+            text-align: left;
+        }
+        .order-box h2 { margin-top: 0; color: #38bdf8; text-align: center; }
+        label { display: block; margin: 12px 0 6px; color: #cbd5e1; font-size: 0.95rem; }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            background-color: #0f172a;
+            color: #ffffff;
+            box-sizing: border-box;
+        }
+        #successMsg {
+            display: none;
+            background-color: #064e3b;
+            color: #a7f3d0;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Choose Your Website Package</h1>
+    <p class="subtitle">Fast, mobile-responsive WordPress &amp; WooCommerce solutions for your business</p>
+
+    <div class="pricing-grid">
+        <div class="plan-card">
+            <div class="plan-name">Basic Fix &amp; Speed</div>
+            <div class="price">$30</div>
+            <ul>
+                <li>&#10003; Fix WordPress / CSS Bugs</li>
+                <li>&#10003; Mobile Responsiveness Fix</li>
+                <li>&#10003; Speed Optimization</li>
+                <li>&#10003; 2 Days Delivery</li>
+            </ul>
+            <button class="btn" onclick="selectPlan('Basic Fix & Speed ($30)')">Select Basic</button>
+        </div>
+
+        <div class="plan-card popular">
+            <div class="plan-name">Standard Business Site</div>
+            <div class="price">$100</div>
+            <ul>
+                <li>&#10003; Up to 5 Responsive Pages</li>
+                <li>&#10003; Custom Elementor Design</li>
+                <li>&#10003; Contact Form &amp; Social Links</li>
+                <li>&#10003; 5 Days Delivery</li>
+            </ul>
+            <button class="btn" style="background-color:#10b981;" onclick="selectPlan('Standard Business Site ($100)')">Select Standard</button>
+        </div>
+
+        <div class="plan-card">
+            <div class="plan-name">Premium E-Commerce</div>
+            <div class="price">$200</div>
+            <ul>
+                <li>&#10003; Full WooCommerce Store</li>
+                <li>&#10003; Product Variations &amp; Coupons</li>
+                <li>&#10003; Payment Gateway Setup</li>
+                <li>&#10003; 7 Days Delivery</li>
+            </ul>
+            <button class="btn" onclick="selectPlan('Premium E-Commerce ($200)')">Select Premium</button>
+        </div>
+    </div>
+
+    <div class="order-box" id="orderSection">
+        <h2>Start Your Project</h2>
+        <label>Selected Package</label>
+        <input type="text" id="selectedPlan" value="Standard Business Site ($100)" readonly>
+        <label>Your Name</label>
+        <input type="text" id="clientName" placeholder="Enter your name">
+        <label>Project Details</label>
+        <textarea id="clientMsg" rows="3" placeholder="Tell me about your website..."></textarea>
+        <button class="btn" style="background-color:#10b981;" onclick="submitOrder()">Send Project Request</button>
+        <div id="successMsg">Thank you! Your project request has been received.</div>
+    </div>
+
+    <script>
+        function selectPlan(planName) {
+            document.getElementById('selectedPlan').value = planName;
+            document.getElementById('orderSection').scrollIntoView();
+        }
+        function submitOrder() {
+            var name = document.getElementById('clientName').value;
+            if (name === '') {
+                alert('Please enter your name first!');
+                return;
+            }
+            document.getElementById('successMsg').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

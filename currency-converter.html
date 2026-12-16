@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USD to BDT Live Converter — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f1f5f9; display: flex; flex-direction: column; min-height: 100vh; }
+  nav { background: #0f172a; color: #ffffff; padding: 16px 8%; display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-size: 22px; font-weight: 700; color: #38bdf8; }
+  nav a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; border: 1px solid #38bdf8; padding: 8px 16px; border-radius: 6px; transition: 0.3s; }
+  nav a:hover { background: #38bdf8; color: #0f172a; }
+  .main-wrap { flex: 1; display: flex; justify-content: center; align-items: center; padding: 40px 20px; }
+  .card { background: #ffffff; padding: 35px; border-radius: 16px; max-width: 440px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; text-align: center; }
+  h2 { color: #0f172a; margin-bottom: 8px; }
+  p.sub { color: #64748b; font-size: 14px; margin-bottom: 24px; }
+  label { display: block; text-align: left; font-weight: 600; color: #334155; margin-bottom: 8px; }
+  input { width: 100%; padding: 14px; border-radius: 10px; border: 2px solid #cbd5e1; font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 16px; }
+  .quick-btns { display: flex; gap: 8px; justify-content: center; margin-bottom: 22px; }
+  .quick-btns button { background: #e2e8f0; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; color: #1e293b; }
+  .quick-btns button:hover { background: #2563eb; color: #ffffff; }
+  .result-box { background: #ecfdf5; border: 2px solid #10b981; border-radius: 12px; padding: 20px; }
+  .result-box span { display: block; font-size: 13px; color: #065f46; font-weight: 600; margin-bottom: 6px; }
+  .result-box strong { font-size: 34px; color: #059669; }
+  .rate-info { margin-top: 14px; font-size: 13px; color: #64748b; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 20px; font-size: 14px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <a href="portfolio-filter.html">← Back to Portfolio</a>
+  </nav>
+
+  <div class="main-wrap">
+    <div class="card">
+      <h2>USD ($) to BDT (৳) Converter</h2>
+      <p class="sub">Calculate your Fiverr &amp; freelance earnings in Bangladeshi Taka</p>
+
+      <label for="usdInput">Project Amount in USD ($):</label>
+      <input type="number" id="usdInput" value="100" min="1" oninput="convertNow()">
+
+      <div class="quick-btns">
+        <button onclick="setAmount(80)">$80</button>
+        <button onclick="setAmount(150)">$150</button>
+        <button onclick="setAmount(280)">$280</button>
+        <button onclick="setAmount(500)">$500</button>
+      </div>
+
+      <div class="result-box">
+        <span>Total Amount in Bangladeshi Taka</span>
+        <strong id="bdtOutput">৳ 12,150.00</strong>
+      </div>
+
+      <div class="rate-info" id="rateText">Loading live exchange rate...</div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress &amp; WooCommerce Developer. All Rights Reserved.
+  </footer>
+
+  <script>
+    let liveRate = 121.50;
+
+    async function fetchLiveRate() {
+      try {
+        const res = await fetch('https://er-api.com');
+        const data = await res.json();
+        if (data && data.rates && data.rates.BDT) {
+          liveRate = data.rates.BDT;
+          document.getElementById('rateText').innerText = 'Live Market Rate: 1 USD = ৳' + liveRate.toFixed(2) + ' BDT';
+          convertNow();
+        }
+      } catch (e) {
+        document.getElementById('rateText').innerText = 'Standard Rate: 1 USD = ৳' + liveRate.toFixed(2) + ' BDT';
+        convertNow();
+      }
+    }
+
+    function setAmount(val) {
+      document.getElementById('usdInput').value = val;
+      convertNow();
+    }
+
+    function convertNow() {
+      let usd = parseFloat(document.getElementById('usdInput').value) || 0;
+      let bdt = usd * liveRate;
+      document.getElementById('bdtOutput').innerText = '৳ ' + bdt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    fetchLiveRate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumière Jewelry & Gifts — Landing Page Demo by Md. Arif Mia</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Georgia', serif; }
+        body { background: #fdfbf7; color: #292524; line-height: 1.6; }
+        .top-note { background: #78350f; color: #fef3c7; text-align: center; padding: 8px; font-size: 0.88rem; font-family: 'Segoe UI', sans-serif; }
+        .top-note a { color: #fde68a; font-weight: bold; }
+        header { background: linear-gradient(135deg, #1c1917, #44403c); color: #fef3c7; text-align: center; padding: 70px 20px; }
+        header h1 { font-size: 2.6rem; letter-spacing: 1px; margin-bottom: 12px; }
+        header p { font-family: 'Segoe UI', sans-serif; color: #e7e5e4; max-width: 600px; margin: 0 auto 25px; font-size: 1.05rem; }
+        .gold-btn { background: #d97706; color: white; padding: 13px 30px; text-decoration: none; border-radius: 6px; font-family: 'Segoe UI', sans-serif; font-weight: bold; display: inline-block; border: none; cursor: pointer; font-size: 1rem; }
+        .gold-btn:hover { background: #b45309; }
+        .container { max-width: 1000px; margin: 50px auto; padding: 0 20px; }
+        h2.title { text-align: center; font-size: 2rem; color: #1c1917; margin-bottom: 35px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .item { background: white; border: 1px solid #e7e5e4; border-radius: 10px; padding: 24px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+        .gem-box { height: 150px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fef3c7; font-size: 1.2rem; margin-bottom: 16px; }
+        .price { color: #b45309; font-size: 1.25rem; font-weight: bold; margin: 8px 0; font-family: 'Segoe UI', sans-serif; }
+        .item p { font-family: 'Segoe UI', sans-serif; color: #57534e; font-size: 0.92rem; margin-bottom: 15px; }
+        .order-box { background: #fef3c7; border: 1px solid #fcd34d; border-radius: 12px; padding: 35px 25px; max-width: 550px; margin: 50px auto; text-align: center; font-family: 'Segoe UI', sans-serif; }
+        .order-box input, .order-box select { width: 100%; padding: 11px; margin: 8px 0; border: 1px solid #d6d3d1; border-radius: 6px; font-size: 0.95rem; }
+        footer { text-align: center; padding: 22px; background: #1c1917; color: #a8a29e; font-family: 'Segoe UI', sans-serif; font-size: 0.88rem; }
+    </style>
+</head>
+<body>
+
+<div class="top-note">High-Converting Product Landing Page Demo by Md. Arif Mia | <a href="portfolio.html">&larr; Back to Developer Portfolio</a></div>
+
+<header>
+    <h1>LUMIÈRE FINE JEWELRY</h1>
+    <p>Handcrafted 18K Gold-Plated & Sterling Silver Pieces Designed for Timeless Moments. Free Gift Packaging on Every Order.</p>
+    <a href="#quick-order" class="gold-btn">Claim 20% Holiday Offer</a>
+</header>
+
+<div class="container">
+    <h2 class="title">Bestselling Gift Pieces</h2>
+    <div class="grid">
+        <div class="item">
+            <div class="gem-box" style="background: linear-gradient(135deg, #78350f, #d97706);">18K Gold Pendant Necklace</div>
+            <h3>Sunburst Pearl Pendant</h3>
+            <div class="price">$65.00 USD</div>
+            <p>Water-resistant 18K gold vermeil with freshwater pearl centerpiece.</p>
+            <a href="#quick-order" class="gold-btn" style="padding: 9px 20px; font-size: 0.9rem;">Select Gift</a>
+        </div>
+        <div class="item">
+            <div class="gem-box" style="background: linear-gradient(135deg, #334155, #64748b);">925 Sterling Silver Ring</div>
+            <h3>Minimalist Halo Solitaire</h3>
+            <div class="price">$54.00 USD</div>
+            <p>Hypoallergenic sterling silver band with brilliant-cut crystal.</p>
+            <a href="#quick-order" class="gold-btn" style="padding: 9px 20px; font-size: 0.9rem;">Select Gift</a>
+        </div>
+        <div class="item">
+            <div class="gem-box" style="background: linear-gradient(135deg, #831843, #db2777);">Rose Gold Bracelet Set</div>
+            <h3>Everlasting Charm Cuff</h3>
+            <div class="price">$59.00 USD</div>
+            <p>Adjustable rose gold finish bracelet presented in velvet gift box.</p>
+            <a href="#quick-order" class="gold-btn" style="padding: 9px 20px; font-size: 0.9rem;">Select Gift</a>
+        </div>
+    </div>
+
+    <div class="order-box" id="quick-order">
+        <h2 style="color: #78350f; margin-bottom: 8px;">Express Gift Order Form</h2>
+        <p style="color: #57534e; font-size: 0.92rem; margin-bottom: 15px;">Demo interactive checkout form built for high mobile conversion.</p>
+        <input type="text" id="custName" placeholder="Your Full Name" required>
+        <select id="giftChoice">
+            <option value="Sunburst Pearl Pendant ($65)">Sunburst Pearl Pendant — $65.00</option>
+            <option value="Minimalist Halo Solitaire ($54)">Minimalist Halo Solitaire — $54.00</option>
+            <option value="Everlasting Charm Cuff ($59)">Everlasting Charm Cuff — $59.00</option>
+        </select>
+        <button class="gold-btn" style="width: 100%; margin-top: 10px;" onclick="submitDemoOrder()">Complete Express Order</button>
+    </div>
+</div>
+
+<footer>
+    Demo Landing Page Crafted by Md. Arif Mia — <a href="https://fiverr.com" target="_blank" style="color: #fde68a;">Hire Me on Fiverr</a>
+</footer>
+
+<script>
+    function submitDemoOrder() {
+        let name = document.getElementById('custName').value || 'Valued Guest';
+        let item = document.getElementById('giftChoice').value;
+        alert('Thank you, ' + name + '! Your demo order for "' + item + '" has been received.');
+    }
+</script>
+
+</body>
+</html>

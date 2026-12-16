@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arif Practice Card</title>
+    <style>
+        body {
+            background-color: #064e3b;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            max-width: 400px;
+        }
+        h1 { color: #1e3a8a; margin-bottom: 10px; }
+        p { color: #475569; margin-bottom: 25px; }
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover { background-color: #1d4ed8; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Md. Arif Mia</h1>
+        <p id="msg">I am learning Web Development.</p>
+        <button onclick="sayHello()">Contact Me</button>
+    </div>
+
+    <script>
+        function sayHello() {
+            document.getElementById("msg").innerText = "Assalamu Alaikum! Thank you for visiting my page.";
+            alert("Welcome! Md. Arif Mia is ready for your WordPress project.");
+        }
+    </script>
+</body>
+</html>

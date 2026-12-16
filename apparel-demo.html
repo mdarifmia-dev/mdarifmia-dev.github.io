@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanStitch Apparel — Live WooCommerce Store Demo by Md. Arif Mia</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #f8fafc; color: #0f172a; }
+        .top-bar { background: #10b981; color: white; text-align: center; padding: 8px; font-size: 0.9rem; font-weight: 600; }
+        nav { background: #0f172a; color: white; padding: 18px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        nav .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; }
+        nav a { color: #cbd5e1; text-decoration: none; margin-left: 18px; font-size: 0.95rem; }
+        nav a:hover { color: white; }
+        .cart-badge { background: #2563eb; color: white; padding: 7px 15px; border-radius: 20px; font-weight: bold; }
+        .hero { background: linear-gradient(135deg, #1e293b, #334155); color: white; text-align: center; padding: 60px 20px; }
+        .hero h1 { font-size: 2.3rem; margin-bottom: 10px; }
+        .hero p { color: #cbd5e1; max-width: 600px; margin: 0 auto 20px; }
+        .container { max-width: 1050px; margin: 45px auto; padding: 0 20px; }
+        h2 { text-align: center; margin-bottom: 30px; font-size: 1.8rem; }
+        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .product-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
+        .product-img { height: 200px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; font-weight: bold; }
+        .p-body { padding: 20px; }
+        .price { color: #10b981; font-size: 1.25rem; font-weight: bold; margin: 8px 0; }
+        .sizes { display: flex; gap: 8px; margin: 12px 0; }
+        .size-btn { border: 1px solid #cbd5e1; background: white; padding: 5px 12px; border-radius: 5px; cursor: pointer; font-weight: 600; }
+        .size-btn.active, .size-btn:hover { background: #0f172a; color: white; border-color: #0f172a; }
+        .add-btn { width: 100%; background: #2563eb; color: white; border: none; padding: 11px; border-radius: 7px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 8px; }
+        .add-btn:hover { background: #1d4ed8; }
+        .dev-banner { background: #dbeafe; border: 1px solid #93c5fd; padding: 25px; border-radius: 12px; text-align: center; margin-top: 50px; }
+        .dev-banner a { display: inline-block; margin-top: 12px; background: #10b981; color: white; padding: 10px 22px; border-radius: 7px; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">Live E-Commerce Storefront Demo — Built by Md. Arif Mia | <a href="portfolio.html" style="color:white; text-decoration:underline;">&larr; Back to Portfolio</a></div>
+
+<nav>
+    <div class="logo">URBANSTITCH</div>
+    <div>
+        <a href="portfolio.html">Developer Portfolio</a>
+        <span class="cart-badge">Cart (<span id="cart-count">0</span>)</span>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>Premium Everyday Apparel Collection</h1>
+    <p>High-converting WooCommerce storefront layout with interactive size selection, fast mobile responsiveness, and instant cart updates.</p>
+</div>
+
+<div class="container">
+    <h2>Featured Clothing Items</h2>
+    <div class="products">
+        <div class="product-card">
+            <div class="product-img" style="background: linear-gradient(135deg, #0f172a, #2563eb);">Heavyweight Cotton Hoodie</div>
+            <div class="p-body">
+                <h3>Classic Fleece Pullover Hoodie</h3>
+                <div class="price">$48.00 USD</div>
+                <p style="color:#64748b; font-size:0.9rem;">380 GSM combed cotton, pre-shrunk relaxed fit.</p>
+                <div class="sizes">
+                    <button class="size-btn" onclick="selectSize(this)">S</button>
+                    <button class="size-btn active" onclick="selectSize(this)">M</button>
+                    <button class="size-btn" onclick="selectSize(this)">L</button>
+                    <button class="size-btn" onclick="selectSize(this)">XL</button>
+                </div>
+                <button class="add-btn" onclick="addToCart('Classic Fleece Hoodie')">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-img" style="background: linear-gradient(135deg, #065f46, #10b981);">Performance Tech Jacket</div>
+            <div class="p-body">
+                <h3>All-Weather Raglan Shell Jacket</h3>
+                <div class="price">$74.00 USD</div>
+                <p style="color:#64748b; font-size:0.9rem;">Water-resistant breathable fabric with zippered pockets.</p>
+                <div class="sizes">
+                    <button class="size-btn" onclick="selectSize(this)">S</button>
+                    <button class="size-btn" onclick="selectSize(this)">M</button>
+                    <button class="size-btn active" onclick="selectSize(this)">L</button>
+                    <button class="size-btn" onclick="selectSize(this)">XL</button>
+                </div>
+                <button class="add-btn" onclick="addToCart('Raglan Shell Jacket')">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-img" style="background: linear-gradient(135deg, #7c2d12, #ea580c);">Essential Streetwear Tee</div>
+            <div class="p-body">
+                <h3>240 GSM Oversized Box Tee</h3>
+                <div class="price">$29.00 USD</div>
+                <p style="color:#64748b; font-size:0.9rem;">Soft-washed organic jersey with reinforced collar.</p>
+                <div class="sizes">
+                    <button class="size-btn active" onclick="selectSize(this)">S</button>
+                    <button class="size-btn" onclick="selectSize(this)">M</button>
+                    <button class="size-btn" onclick="selectSize(this)">L</button>
+                    <button class="size-btn" onclick="selectSize(this)">XL</button>
+                </div>
+                <button class="add-btn" onclick="addToCart('Oversized Box Tee')">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dev-banner">
+        <h3>Want a Fast, Mobile-Ready Online Store Like This for Your Brand?</h3>
+        <p style="color:#334155; margin-top:6px;">Designed and developed by Md. Arif Mia — WordPress & WooCommerce Specialist.</p>
+        <a href="https://fiverr.com" target="_blank">Order Your Store on Fiverr</a>
+    </div>
+</div>
+
+<script>
+    let count = 0;
+    function selectSize(btn) {
+        let siblings = btn.parentElement.querySelectorAll('.size-btn');
+        siblings.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+    function addToCart(item) {
+        count++;
+        document.getElementById('cart-count').innerText = count;
+        alert(item + ' added to cart! Total items: ' + count);
+    }
+</script>
+
+</body>
+</html>

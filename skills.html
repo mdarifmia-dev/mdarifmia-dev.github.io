@@ -1,0 +1,141 @@
+skills.html<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md. Arif Mia - Skills & Experience</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+        }
+        /* মেনু বার */
+        .cv-navbar {
+            background-color: #1e293b;
+            padding: 15px 0;
+            text-align: center;
+        }
+        .cv-navbar a {
+            color: #f1f5f9;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 15px;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        .cv-navbar a:hover {
+            color: #38bdf8;
+        }
+        /* মূল কন্টেইনার */
+        .cv-container {
+            max-width: 650px;
+            background: #ffffff;
+            margin: 40px auto;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        h2 {
+            color: #0f172a;
+            border-bottom: 2px solid #38bdf8;
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+        h2:first-of-type {
+            margin-top: 0;
+        }
+        /* স্কিল বার স্টাইল */
+        .skill-item {
+            margin-bottom: 20px;
+        }
+        .skill-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .progress-bar {
+            background-color: #e2e8f0;
+            border-radius: 8px;
+            height: 12px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .progress {
+            background-color: #38bdf8;
+            height: 100%;
+            border-radius: 8px;
+            transition: width 1s ease-in-out;
+        }
+        /* এক্সপেরিয়েন্স স্টাইল */
+        .exp-box {
+            background-color: #f8fafc;
+            padding: 15px;
+            border-left: 4px solid #0284c7;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 15px;
+        }
+        .exp-title {
+            font-weight: bold;
+            color: #0f172a;
+            font-size: 16px;
+        }
+        .exp-company {
+            color: #64748b;
+            font-size: 14px;
+            margin: 3px 0 8px 0;
+        }
+        .exp-desc {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #475569;
+        }
+    </style>
+</head>
+<body>
+
+<!-- সিভির মেনু বার -->
+<nav class="cv-navbar">
+    <a href="home.html">Home</a>
+    <a href="skills.html">Skills</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="cv-container">
+    <!-- টেকনিক্যাল স্কিল সেকশন -->
+    <h2>আমার কারিগরি দক্ষতা (Technical Skills)</h2>
+    
+    <div class="skill-item">
+        <div class="skill-name"><span>HTML & CSS (Web Design)</span> <span>65%</span></div>
+        <div class="progress-bar"><div class="progress" style="width: 65%;"></div></div>
+    </div>
+    
+    <div class="skill-item">
+        <div class="skill-name"><span>JavaScript (DOM Manipulation)</span> <span>40%</span></div>
+        <div class="progress-bar"><div class="progress" style="width: 40%;"></div></div>
+    </div>
+    
+    <div class="skill-item">
+        <div class="skill-name"><span>Adobe Illustrator</span> <span>50%</span></div>
+        <div class="progress-bar"><div class="progress" style="width: 50%;"></div></div>
+    </div>
+
+    <!-- কাজের অভিজ্ঞতা সেকশন -->
+    <h2>কাজের অভিজ্ঞতা (Work Experience)</h2>
+    
+    <div class="exp-box">
+        <div class="exp-title">Assistant Quality Supervisor</div>
+        <div class="exp-company">Yongone Hi-Tech Sportswear Ind. Ltd | ২০১৪ - বর্তমান</div>
+        <p class="exp-desc">
+            গার্মেন্টস শিল্পে এক দশকেরও বেশি সময় ধরে কোয়ালিটি কন্ট্রোল এবং মান নিয়ন্ত্রণ বিভাগে দক্ষতার সাথে দায়িত্ব পালন করছি। পোশাকের নিখুঁত মান নিশ্চিতকরণ এবং টিম পরিচালনায় আমার দীর্ঘ অভিজ্ঞতা রয়েছে।
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

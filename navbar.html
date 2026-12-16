@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arif Web Studio — Modern Navbar</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body { background-color: #f8fafc; }
+  .navbar {
+    background-color: #0f172a;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .logo { font-size: 24px; font-weight: 700; color: #38bdf8; letter-spacing: 0.5px; }
+  .nav-links { list-style: none; display: flex; gap: 28px; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 16px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .hire-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 10px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  .hire-btn:hover { background-color: #1d4ed8; }
+    .hero {
+    text-align: center;
+    padding: 90px 10%;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+  }
+  .hero h1 { font-size: 42px; margin-bottom: 16px; line-height: 1.2; }
+  .hero h1 span { color: #38bdf8; }
+  .hero p { font-size: 18px; color: #cbd5e1; max-width: 650px; margin: 0 auto 30px; line-height: 1.6; }
+  .hero-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .btn-outline {
+    border: 2px solid #38bdf8;
+    color: #38bdf8;
+    padding: 10px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  .btn-outline:hover { background-color: #38bdf8; color: #0f172a; }
+  .services { padding: 70px 8%; text-align: center; }
+  .services h2 { font-size: 32px; color: #0f172a; margin-bottom: 40px; }
+  .service-grid { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+  .card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    width: 300px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 1px solid #e2e8f0;
+    text-align: left;
+  }
+  .card h3 { color: #0f172a; margin-bottom: 12px; font-size: 20px; }
+  .card p { color: #475569; font-size: 15px; line-height: 1.6; }
+  .contact { background-color: #ffffff; padding: 70px 8%; text-align: center; border-top: 1px solid #e2e8f0; }
+  .contact h2 { font-size: 32px; color: #0f172a; margin-bottom: 12px; }
+  .contact p { color: #475569; margin-bottom: 30px; font-size: 16px; }
+  .contact-form { max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+  .contact-form input, .contact-form textarea {
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+  }
+  .contact-form button {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  footer { background-color: #0f172a; color: #94a3b8; text-align: center; padding: 24px; font-size: 14px; }
+
+</style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">ArifDev</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+    </ul>
+    <a href="#contact" class="hire-btn">Hire Me</a>
+  </nav>
+    <section class="hero">
+    <h1>Modern <span>WordPress & WooCommerce</span> Websites That Grow Your Business</h1>
+    <p>Hi, I'm Md. Arif Mia. I design fast, mobile-responsive, and SEO-friendly websites tailored for international brands and startups.</p>
+    <div class="hero-btns">
+      <a href="#portfolio" class="hire-btn">View My Work</a>
+      <a href="#contact" class="btn-outline">Free Consultation</a>
+    </div>
+  </section>
+  <section id="services" class="services">
+    <h2>My Core Services</h2>
+    <div class="service-grid">
+      <div class="card">
+        <h3>WordPress Development</h3>
+        <p>Custom, fast-loading, and 100% mobile-responsive business websites built with Elementor.</p>
+      </div>
+      <div class="card">
+        <h3>WooCommerce Stores</h3>
+        <p>Complete online shops with product setup, secure checkout, and conversion-focused design.</p>
+      </div>
+      <div class="card">
+        <h3>Bug Fixing & Speed</h3>
+        <p>Quick layout repairs, responsive fixes, and Core Web Vitals speed optimization.</p>
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="contact">
+    <h2>Start Your Project Today</h2>
+    <p>Have a WordPress or WooCommerce project in mind? Send me a message below!</p>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email Address" required>
+      <textarea rows="4" placeholder="Tell me about your website project..." required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress &amp; WooCommerce Developer. All Rights Reserved.
+  </footer>
+  <script>
+    document.querySelector('.contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you! Your message has been sent to Md. Arif Mia.');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
