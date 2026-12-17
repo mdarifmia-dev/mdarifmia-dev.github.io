@@ -1,334 +1,105 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Md. Arif Mia - Personal Dashboard</title>
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #e0eafc, #cfdef3);
-            color: #333;
-            margin: 0;
-            padding: 0;
-            padding-top: 80px;
-            transition: all 0.4s ease;
-        }
-
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background-color: #ffffff;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            z-index: 1000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 15px 0;
-            gap: 25px;
-            transition: all 0.4s ease;
-        }
-        .navbar a {
-            text-decoration: none;
-            color: #2c3e50;
-            font-weight: bold;
-            font-size: 16px;
-            transition: color 0.3s;
-        }
-        .navbar a:hover {
-            color: #3498db;
-        }
-
-        .container {
-            max-width: 650px;
-            background: #fff;
-            margin: 20px auto;
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            position: relative;
-            transition: all 0.4s ease;
-        }
-        
-        .btn-box {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .dark-mode-btn {
-            background-color: #2c3e50;
-            color: white;
-            padding: 10px 25px;
-            border: 2px solid #2c3e50;
-            border-radius: 30px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 16px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: all 0.3s;
-        }
-
-        h1 {
-            color: #2c3e50;
-            text-align: center;
-            font-size: 28px;
-            margin-bottom: 25px;
-        }
-        h3 {
-            color: #34495e;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 8px;
-            margin-top: 30px;
-        }
-        
-        .profile-info {
-            background: #f8fafc;
-            padding: 20px;
-            border-radius: 10px;
-            border-left: 5px solid #3498db;
-            margin-bottom: 25px;
-            transition: all 0.4s;
-        }
-        .profile-info p {
-            margin: 12px 0;
-            font-size: 16px;
-        }
-        .pass-container {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .show-pass-btn {
-            background: #cbd5e1;
-            border: none;
-            padding: 3px 10px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: bold;
-            color: #334155;
-        }
-
-        .flower-pic {
-            text-align: center;
-            margin: 30px 0;
-        }
-        .flower-container {
-            display: inline-block;
-            background: #fff;
-            padding: 40px;
-            border-radius: 50%;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            margin-top: 15px;
-        }
-        .rose {
-            width: 80px;
-            height: 80px;
-            background: #e74c3c;
-            border-radius: 50%;
-            margin: 0 auto;
-            position: relative;
-            box-shadow: inset 0 0 20px #c0392b;
-        }
-        .rose::before {
-            content: '';
-            position: absolute;
-            width: 50px;
-            height: 50px;
-            background: #ff6b6b;
-            border-radius: 50%;
-            top: 15px;
-            left: 15px;
-            box-shadow: inset 0 0 10px #e74c3c;
-        }
-        .stem {
-            width: 6px;
-            height: 100px;
-            background: #27ae60;
-            margin: 0 auto;
-            position: relative;
-        }
-        .leaf {
-            width: 35px;
-            height: 20px;
-            background: #2ec4b6;
-            border-radius: 100px 0;
-            position: absolute;
-            top: 30px;
-            left: 6px;
-        }
-        .hadith-section {
-            background: #fffdf6;
-            padding: 20px;
-            border-left: 5px solid #f1c40f;
-            border-radius: 10px;
-            margin-top: 25px;
-        }
-        .hadith {
-            font-style: italic;
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-        .contact-form {
-            margin-top: 30px;
-            background: #fdfdfd;
-            padding: 20px;
-            border-radius: 10px;
-            border: 1px solid #e2e8f0;
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-            color: #4a5568;
-        }
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            box-sizing: border-box;
-        }
-        
-        /* মেসেজ বক্সটি বড় এবং সুন্দর করার জন্য */
-        .form-group textarea {
-            height: 120px;
-            resize: vertical;
-            font-family: inherit;
-        }
-
-        .submit-btn {
-            background: #27ae60;
-            color: white;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            width: 100%;
-            font-size: 16px;
-            font-weight: bold;
-        }
-
-        /* ডার্ক মোড থিম */
-        body.dark-mode {
-            background: #121212 !important;
-            color: #ffffff !important;
-        }
-        body.dark-mode .navbar {
-            background-color: #1e1e1e !important;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
-        }
-        body.dark-mode .navbar a {
-            color: #ffffff !important;
-        }
-        body.dark-mode .navbar a:hover {
-            color: #3498db !important;
-        }
-        body.dark-mode .container {
-            background: #1e1e1e !important;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-        body.dark-mode h1, body.dark-mode h3 {
-            color: #ffffff !important;
-        }
-        body.dark-mode .profile-info, 
-        body.dark-mode .hadith-section, 
-        body.dark-mode .contact-form {
-            background: #2d2d2d !important;
-            color: #ffffff !important;
-            border-color: #444 !important;
-        }
-        body.dark-mode .form-group label {
-            color: #ddd !important;
-        }
-        body.dark-mode .form-group input, 
-        body.dark-mode .form-group textarea {
-            background: #3d3d3d !important;
-            color: #fff !important;
-            border-color: #555 !important;
-        }
-        body.dark-mode .dark-mode-btn {
-            background-color: #ffffff !important;
-            color: #121212 !important;
-            border-color: #ffffff !important;
-        }
-        body.dark-mode .show-pass-btn {
-            background: #475569;
-            color: #f1f5f9;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md. Arif Mia — WordPress & WooCommerce Developer</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; text-align: center; padding: 75px 8%; }
+  .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 6px 16px; border-radius: 30px; font-size: 13px; font-weight: 700; margin-bottom: 16px; border: 1px solid rgba(56, 189, 248, 0.3); }
+  .hero h1 { font-size: 40px; margin-bottom: 14px; }
+  .hero p { max-width: 680px; margin: 0 auto 28px; color: #cbd5e1; font-size: 17px; }
+  .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .btn-primary { background: #2563eb; color: #ffffff; padding: 13px 26px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.3s; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-outline { border: 2px solid #38bdf8; color: #38bdf8; padding: 11px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.3s; }
+  .btn-outline:hover { background: #38bdf8; color: #0f172a; }
+  .section { padding: 60px 8%; max-width: 1200px; margin: 0 auto; }
+  .section-title { text-align: center; font-size: 30px; margin-bottom: 10px; }
+  .section-sub { text-align: center; color: #64748b; margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .card { background: #ffffff; border-radius: 14px; padding: 26px; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; }
+  .card span { font-size: 12px; font-weight: 700; color: #2563eb; background: #eff6ff; padding: 4px 10px; border-radius: 20px; width: fit-content; margin-bottom: 12px; }
+  .card h3 { font-size: 20px; margin-bottom: 10px; }
+  .card p { color: #475569; font-size: 14px; margin-bottom: 18px; }
+  .card a { color: #2563eb; font-weight: 700; text-decoration: none; font-size: 14px; }
+  .card a:hover { text-decoration: underline; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 24px; font-size: 14px; margin-top: 40px; }
+</style>
 </head>
 <body>
-
-<nav class="navbar">
-    <a href="#homeSec">Home</a>
-    <a href="#hadithSec">Hadith</a>
-    <a href="#contactSec">Contact</a>
-</nav>
-
-<div class="container">
-    
-    <div class="btn-box">
-        <button class="dark-mode-btn" id="themeToggleButton">Light Mode</button>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="portfolio-filter.html">Interactive Portfolio</a>
+      <a href="cost-estimator.html">Cost Calculator</a>
+      <a href="currency-converter.html">USD–BDT Converter</a>
+      <a href="https://netlify.app" target="_blank">WooCommerce Demo</a>
     </div>
+  </nav>
 
-    <div id="homeSec">
-        <h1>স্বাগতম, আমি মোঃ আরিফ মিয়া</h1>
-        
-        <div class="profile-info">
-            <p><strong>নাম:</strong> Md. Arif Mia</p>
-            <p><strong>ইমেইল:</strong> mdarifmia20101990@gmail.com</p>
-            <p><strong>মোবাইল নম্বর:</strong> 01604712879</p>
-            <p class="pass-container">
-                <strong>পাসওয়ার্ড:</strong> 
-                <span id="passwordText">******</span> 
-                <button class="show-pass-btn" id="togglePassword">দেখুন</button>
-            </p>
+  <section class="hero">
+    <div class="badge">Available for Freelance &amp; Remote Projects</div>
+    <h1>Hi, I'm Md. Arif Mia</h1>
+    <p>WordPress, Elementor &amp; WooCommerce Developer building fast, mobile-first, conversion-focused business websites and online stores.</p>
+    <div class="hero-btns">
+      <a href="portfolio-filter.html" class="btn-primary">Explore Interactive Projects</a>
+      <a href="cost-estimator.html" class="btn-outline">Estimate Website Cost</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Featured Live Projects &amp; Web Apps</h2>
+    <p class="section-sub">Click any card below to test live demos built with WordPress, Elementor, HTML5, CSS3 &amp; JavaScript</p>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span>WordPress &amp; WooCommerce</span>
+          <h3>Arif Online Fashion Store</h3>
+          <p>Responsive online store with product variations, cart, checkout flow, and WhatsApp chat integration.</p>
         </div>
+        <a href="https://netlify.app" target="_blank">View Live Store Demo →</a>
+      </div>
 
-        <div class="flower-pic">
-            <h3>আমার প্রিয় ফুল</h3>
-            <div class="flower-container">
-                <div class="rose"></div>
-                <div class="stem">
-                    <div class="leaf"></div>
-                </div>
-            </div>
+      <div class="card">
+        <div>
+          <span>JavaScript Web App</span>
+          <h3>Interactive Project Filter</h3>
+          <p>Dynamic portfolio showcase allowing clients to filter projects by WordPress, WooCommerce, and JavaScript.</p>
         </div>
-    </div>
+        <a href="portfolio-filter.html">Launch Interactive Portfolio →</a>
+      </div>
 
-    <div class="hadith-section" id="hadithSec">
-        <h3>মূল্যবান হাদিস সমূহ:</h3>
-        <p class="hadith">১. "নিশ্চয়ই সমস্ত কাজের ফলাফল নিয়তের ওপর নির্ভরশীল।" (সহীহ বুখারী)</p>
-        <p class="hadith">২. "তোমাদের মধ্যে সেই ব্যক্তিই সর্বোত্তম, যে নিজে কুরআন শেখে এবং অন্যকে শেখায়।" (সহীহ বুখারী)</p>
-    </div>
+      <div class="card">
+        <div>
+          <span>JavaScript Calculator</span>
+          <h3>Instant Website Cost Estimator</h3>
+          <p>Real-time project pricing calculator for landing pages, business websites, and e-commerce stores.</p>
+        </div>
+        <a href="cost-estimator.html">Open Cost Calculator →</a>
+      </div>
 
-    <div class="contact-form" id="contactSec">
-        <h3>আমার সাথে যোগাযোগ করুন</h3>
-        <form id="myContactForm">
-            <div class="form-group">
-                <label for="name">আপনার নাম:</label>
-                <input type="text" id="name" value="Md. Arif Mia" required>
-            </div>
-            <div class="form-group">
-                <label for="email">আপনার ইমেইল:</label>
-                <input type="email" id="email" value="mdarifmia20101990@gmail.com" required>
-            </div>
-            <div class="form-group">
-                <label for="message">বার্তা (Message):</label>
-                <textarea id="message" required>প্রিয় বন্ধু, কোডিংয়ের এই জার্নিটা আমার কাছে দারুণ লাগছে। তোমার সাহায্য নিয়ে এইচটিএমএল, সিএসেস এবং জাভাস্ক্রিপ্ট দিয়ে নিজের একটি সুন্দর পেজ তৈরি করতে পেরে আমি আনন্দিত। আশা করি এভাবেই একদিন সফল ফ্রিল্যান্সার হতে পারব!</textarea>
-            </div>
-            <button type="submit" class="submit-btn">মেসেজ পাঠান</button>
-        </form>
+      <div class="card">
+        <div>
+          <span>Live API Integration</span>
+          <h3>USD ($) to BDT (৳) Converter</h3>
+          <p>Real-time exchange rate calculator fetching live market data via REST API.</p>
+        </div>
+        <a href="currency-converter.html">Open Currency Converter →</a>
+      </div>
     </div>
-</div>
+  </section>
 
-<script>
-    // ফর্ম সাবমিটের সংশোধিত কোড (reset লাইনটি ডিলিট করা হয়েছে)
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress &amp; WooCommerce Developer • Savar, Dhaka, Bangladesh
+  </footer>
+</body>
+</html>
