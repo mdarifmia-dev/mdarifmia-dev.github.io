@@ -1,158 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website Packages - Md. Arif Mia</title>
-    <style>
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0f172a;
-            color: #ffffff;
-            margin: 0;
-            padding: 50px 20px;
-            text-align: center;
-        }
-        h1 { font-size: 2.2rem; margin-bottom: 10px; }
-        p.subtitle { color: #94a3b8; margin-bottom: 40px; }
-        .pricing-grid {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 25px;
-            max-width: 1200px;
-            margin: 0 auto 60px;
-        }
-        .plan-card {
-            background-color: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 30px 25px;
-            width: 260px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-        }
-        .plan-card.popular {
-            border: 2px solid #10b981;
-            transform: scale(1.03);
-        }
-        .plan-name { font-size: 1.4rem; color: #38bdf8; margin-bottom: 10px; }
-        .price { font-size: 2.5rem; font-weight: bold; margin: 15px 0; color: #10b981; }
-        ul { list-style: none; padding: 0; margin: 20px 0; text-align: left; }
-        ul li { padding: 8px 0; border-bottom: 1px solid #334155; color: #cbd5e1; }
-        .btn {
-            display: block;
-            background-color: #2563eb;
-            color: #ffffff;
-            text-decoration: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-weight: bold;
-            margin-top: 20px;
-            cursor: pointer;
-            border: none;
-            width: 100%;
-            font-size: 1rem;
-        }
-        .btn:hover { background-color: #1d4ed8; }
-        .order-box {
-            background-color: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            max-width: 500px;
-            margin: 0 auto;
-            padding: 30px;
-            text-align: left;
-        }
-        .order-box h2 { margin-top: 0; color: #38bdf8; text-align: center; }
-        label { display: block; margin: 12px 0 6px; color: #cbd5e1; font-size: 0.95rem; }
-        input, textarea {
-            width: 100%;
-            padding: 10px;
-            border-radius: 6px;
-            border: 1px solid #475569;
-            background-color: #0f172a;
-            color: #ffffff;
-            box-sizing: border-box;
-        }
-        #successMsg {
-            display: none;
-            background-color: #064e3b;
-            color: #a7f3d0;
-            padding: 12px;
-            border-radius: 8px;
-            margin-top: 15px;
-            text-align: center;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Packages &amp; FAQ — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .container { max-width: 1120px; margin: 50px auto; padding: 0 6%; }
+  .header-text { text-align: center; margin-bottom: 42px; }
+  .header-text h1 { font-size: 34px; margin-bottom: 10px; }
+  .header-text p { color: #64748b; font-size: 16px; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px; margin-bottom: 65px; }
+  .plan-card { background: #ffffff; border-radius: 16px; padding: 32px; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+  .plan-card.popular { border: 2px solid #2563eb; box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12); }
+  .pop-badge { position: absolute; top: -13px; right: 24px; background: #2563eb; color: #ffffff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+  .plan-name { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .plan-price { font-size: 38px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+  .plan-price span { font-size: 14px; font-weight: 600; color: #64748b; }
+  .plan-desc { font-size: 14px; color: #475569; margin-bottom: 20px; }
+  ul.features { list-style: none; margin-bottom: 26px; }
+  ul.features li { font-size: 14px; color: #334155; margin-bottom: 10px; padding-left: 22px; position: relative; }
+  ul.features li::before { content: "✓"; position: absolute; left: 0; color: #059669; font-weight: 800; }
+  .btn-order { display: block; text-align: center; background: #2563eb; color: #ffffff; padding: 13px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.3s; }
+  .btn-order:hover { background: #1d4ed8; }
+  .faq-section { max-width: 780px; margin: 0 auto 40px; }
+  .faq-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 14px; overflow: hidden; }
+  .faq-q { width: 100%; background: none; border: none; text-align: left; padding: 18px 22px; font-size: 16px; font-weight: 700; color: #0f172a; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .faq-a { padding: 0 22px 18px; color: #475569; font-size: 15px; display: none; border-top: 1px solid #f1f5f9; padding-top: 12px; }
+  .faq-item.active .faq-a { display: block; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 24px; font-size: 14px; margin-top: 50px; }
+</style>
 </head>
 <body>
-    <h1>Choose Your Website Package</h1>
-    <p class="subtitle">Fast, mobile-responsive WordPress &amp; WooCommerce solutions for your business</p>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">Portfolio</a>
+      <a href="cost-estimator.html">Cost Calculator</a>
+      <a href="testimonials.html">Reviews</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="header-text">
+      <h1>Transparent Web Development Packages</h1>
+      <p>Choose a package tailored to your business needs — fast delivery &amp; 100% mobile-responsive design</p>
+    </div>
 
     <div class="pricing-grid">
-        <div class="plan-card">
-            <div class="plan-name">Basic Fix &amp; Speed</div>
-            <div class="price">$30</div>
-            <ul>
-                <li>&#10003; Fix WordPress / CSS Bugs</li>
-                <li>&#10003; Mobile Responsiveness Fix</li>
-                <li>&#10003; Speed Optimization</li>
-                <li>&#10003; 2 Days Delivery</li>
-            </ul>
-            <button class="btn" onclick="selectPlan('Basic Fix & Speed ($30)')">Select Basic</button>
+      <div class="plan-card">
+        <div>
+          <div class="plan-name">Starter Landing Page</div>
+          <div class="plan-price">$80 <span>/ 3 Days</span></div>
+          <p class="plan-desc">Ideal for startups, product launches, and personal brands.</p>
+          <ul class="features">
+            <li>1 High-Converting Landing Page</li>
+            <li>Custom Elementor Design</li>
+            <li>100% Mobile &amp; Tablet Responsive</li>
+            <li>Contact Form &amp; Social Integration</li>
+            <li>Basic Speed &amp; SEO Setup</li>
+          </ul>
         </div>
+        <a href="contact.html" class="btn-order">Select Starter Plan →</a>
+      </div>
 
-        <div class="plan-card popular">
-            <div class="plan-name">Standard Business Site</div>
-            <div class="price">$100</div>
-            <ul>
-                <li>&#10003; Up to 5 Responsive Pages</li>
-                <li>&#10003; Custom Elementor Design</li>
-                <li>&#10003; Contact Form &amp; Social Links</li>
-                <li>&#10003; 5 Days Delivery</li>
-            </ul>
-            <button class="btn" style="background-color:#10b981;" onclick="selectPlan('Standard Business Site ($100)')">Select Standard</button>
+      <div class="plan-card popular">
+        <div class="pop-badge">Most Popular</div>
+        <div>
+          <div class="plan-name">Complete Business Website</div>
+          <div class="plan-price">$150 <span>/ 5 Days</span></div>
+          <p class="plan-desc">Best for agencies, manufacturers, and growing companies.</p>
+          <ul class="features">
+            <li>Up to 5 Custom Pages</li>
+            <li>Modern UI/UX with Elementor Pro</li>
+            <li>On-Page SEO &amp; Speed Optimization</li>
+            <li>WhatsApp Chat &amp; Lead Forms</li>
+            <li>14 Days Free Post-Launch Support</li>
+          </ul>
         </div>
+        <a href="contact.html" class="btn-order">Select Business Plan →</a>
+      </div>
 
-        <div class="plan-card">
-            <div class="plan-name">Premium E-Commerce</div>
-            <div class="price">$200</div>
-            <ul>
-                <li>&#10003; Full WooCommerce Store</li>
-                <li>&#10003; Product Variations &amp; Coupons</li>
-                <li>&#10003; Payment Gateway Setup</li>
-                <li>&#10003; 7 Days Delivery</li>
-            </ul>
-            <button class="btn" onclick="selectPlan('Premium E-Commerce ($200)')">Select Premium</button>
+      <div class="plan-card">
+        <div>
+          <div class="plan-name">WooCommerce Online Store</div>
+          <div class="plan-price">$280 <span>/ 7 Days</span></div>
+          <p class="plan-desc">Complete e-commerce solution ready to accept orders online.</p>
+          <ul class="features">
+            <li>Full WooCommerce Store Setup</li>
+            <li>Up to 20 Products &amp; Variations</li>
+            <li>Payment Gateway &amp; Shipping Setup</li>
+            <li>Cart, Checkout &amp; Order Notifications</li>
+            <li>30 Days Priority Support</li>
+          </ul>
         </div>
+        <a href="contact.html" class="btn-order">Select E-Commerce Plan →</a>
+      </div>
     </div>
 
-    <div class="order-box" id="orderSection">
-        <h2>Start Your Project</h2>
-        <label>Selected Package</label>
-        <input type="text" id="selectedPlan" value="Standard Business Site ($100)" readonly>
-        <label>Your Name</label>
-        <input type="text" id="clientName" placeholder="Enter your name">
-        <label>Project Details</label>
-        <textarea id="clientMsg" rows="3" placeholder="Tell me about your website..."></textarea>
-        <button class="btn" style="background-color:#10b981;" onclick="submitOrder()">Send Project Request</button>
-        <div id="successMsg">Thank you! Your project request has been received.</div>
-    </div>
+    <div class="faq-section">
+      <div class="header-text">
+        <h2>Frequently Asked Questions</h2>
+        <p>Click any question below to view details</p>
+      </div>
 
-    <script>
-        function selectPlan(planName) {
-            document.getElementById('selectedPlan').value = planName;
-            document.getElementById('orderSection').scrollIntoView();
-        }
-        function submitOrder() {
-            var name = document.getElementById('clientName').value;
-            if (name === '') {
-                alert('Please enter your name first!');
-                return;
-            }
-            document.getElementById('successMsg').style.display = 'block';
-        }
-    </script>
+      <div class="faq-item active">
+        <button class="faq-q" onclick="toggleFaq(this)">1. What do you need from me to get started? <span>+</span></button>
+        <div class="faq-a">I just need your WordPress login (or hosting access), your business logo, text content, and any reference website links you like.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">2. Will my website be mobile-friendly and fast? <span>+</span></button>
+        <div class="faq-a">Yes! Every website I build is tested across mobile, tablet, and desktop screens, with image compression and caching configured for fast loading.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">3. Can I easily edit text and images myself later? <span>+</span></button>
+        <div class="faq-a">Absolutely. Because I build with Elementor visual page builder, you can update any text, image, or product in seconds without touching code.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress &amp; WooCommerce Developer. All Rights Reserved.
+  </footer>
+
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('active');
+    }
+  </script>
 </body>
 </html>
