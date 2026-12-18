@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live SEO &amp; Google Preview Tool — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .container { max-width: 1050px; margin: 45px auto; padding: 0 6%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+  .card { background: #ffffff; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  h2 { font-size: 22px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 5px; }
+  input, textarea { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 14px; font-size: 14px; }
+  .count { font-size: 12px; color: #059669; font-weight: 700; margin-top: -10px; margin-bottom: 14px; text-align: right; }
+  .google-box { border: 1px solid #e2e8f0; padding: 20px; border-radius: 12px; background: #ffffff; margin-bottom: 20px; }
+  .g-url { font-size: 13px; color: #202124; margin-bottom: 4px; }
+  .g-title { font-size: 20px; color: #1a0dab; font-weight: 500; margin-bottom: 6px; cursor: pointer; }
+  .g-desc { font-size: 14px; color: #4d5156; line-height: 1.5; }
+  pre { background: #0f172a; color: #38bdf8; padding: 14px; border-radius: 8px; font-size: 12px; overflow-x: auto; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 45px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">Portfolio</a>
+      <a href="pricing.html">Packages</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>SEO Meta Tag Editor</h2>
+      <label>Website Page Title (Max 60 chars)</label>
+      <input type="text" id="seoTitle" value="Md. Arif Mia — WordPress & WooCommerce Developer" oninput="updateSeo()">
+      <div class="count" id="titleCount">49 / 60 characters (Optimal)</div>
+
+      <label>Website URL</label>
+      <input type="text" id="seoUrl" value="https://mdarifmia-dev.github.io" oninput="updateSeo()">
+
+      <label>Meta Description (Max 160 chars)</label>
+      <textarea id="seoDesc" rows="3" oninput="updateSeo()">Hire an experienced WordPress, Elementor &amp; WooCommerce Developer for fast, mobile-responsive websites and online stores.</textarea>
+      <div class="count" id="descCount">122 / 160 characters (Optimal)</div>
+    </div>
+
+    <div class="card">
+      <h2>Live Google Search Preview</h2>
+      <div class="google-box">
+        <div class="g-url" id="outUrl">https://mdarifmia-dev.github.io</div>
+        <div class="g-title" id="outTitle">Md. Arif Mia — WordPress &amp; WooCommerce Developer</div>
+        <div class="g-desc" id="outDesc">Hire an experienced WordPress, Elementor &amp; WooCommerce Developer for fast, mobile-responsive websites and online stores.</div>
+      </div>
+
+      <label>Generated HTML SEO Code:</label>
+      <pre id="outCode">&lt;title&gt;Md. Arif Mia — WordPress &amp; WooCommerce Developer&lt;/title&gt;
+&lt;meta name="description" content="Hire an experienced WordPress, Elementor &amp; WooCommerce Developer..."&gt;</pre>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress &amp; WooCommerce Developer. All Rights Reserved.
+  </footer>
+
+  <script>
+    function updateSeo() {
+      const t = document.getElementById('seoTitle').value;
+      const u = document.getElementById('seoUrl').value;
+      const d = document.getElementById('seoDesc').value;
+
+      document.getElementById('outTitle').innerText = t || 'Page Title';
+      document.getElementById('outUrl').innerText = u || 'https://example.com';
+      document.getElementById('outDesc').innerText = d || 'Page meta description appears here.';
+
+      document.getElementById('titleCount').innerText = t.length + ' / 60 characters';
+      document.getElementById('descCount').innerText = d.length + ' / 160 characters';
+
+      document.getElementById('outCode').innerText =
+        '<title>' + t + '</title>\n<meta name="description" content="' + d + '">';
+    }
+  </script>
+</body>
+</html>
