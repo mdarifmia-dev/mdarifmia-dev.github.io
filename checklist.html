@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Launch Checklist — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .container { max-width: 760px; margin: 50px auto; padding: 0 6%; }
+  .card { background: #ffffff; padding: 34px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 8px 20px rgba(0,0,0,0.05); }
+  h1 { font-size: 28px; margin-bottom: 8px; }
+  p.sub { color: #64748b; font-size: 15px; margin-bottom: 24px; }
+  .progress-wrap { background: #e2e8f0; border-radius: 20px; height: 14px; overflow: hidden; margin-bottom: 8px; }
+  .progress-bar { background: #2563eb; height: 100%; width: 0%; transition: 0.3s; }
+  .progress-text { font-size: 13px; font-weight: 700; color: #2563eb; margin-bottom: 24px; text-align: right; }
+  .check-item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 12px; cursor: pointer; transition: 0.2s; }
+  .check-item:hover { background: #f1f5f9; }
+  .check-item input { width: 20px; height: 20px; accent-color: #2563eb; cursor: pointer; }
+  .check-item span { font-size: 15px; font-weight: 600; color: #1e293b; }
+  .check-item.done span { text-decoration: line-through; color: #94a3b8; }
+  .btn-reset { margin-top: 18px; background: #0f172a; color: #ffffff; border: none; padding: 11px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 50px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">Portfolio</a>
+      <a href="pricing.html">Packages</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h1>Client Website Launch Checklist</h1>
+      <p class="sub">Interactive onboarding &amp; quality checklist before launching your WordPress website</p>
+
+      <div class="progress-wrap"><div class="progress-bar" id="progBar"></div></div>
+      <div class="progress-text" id="progText">0% Completed (0 of 6)</div>
+
+      <label class="check-item"><input type="checkbox" onchange="updateProgress(this)"><span>1. Domain Name &amp; WordPress Hosting Ready</span></label>
+      <label class="check-item"><input type="checkbox" onchange="updateProgress(this)"><span>2. Brand Logo, Color Palette &amp; Page Content Prepared</span></label>
+      <label class="check-item"><input type="checkbox" onchange="updateProgress(this)"><span>3. Mobile, Tablet &amp; Desktop Responsiveness Tested</span></label>
+      <label class="check-item"><input type="checkbox" onchange="updateProgress(this)"><span>4. Contact Forms, WhatsApp Chat &amp; Social Links Verified</span></label>
+      <label class="check-item"><input type="checkbox" onchange="updateProgress(this)"><span>5. Page Speed Optimization &amp; Image Compression Done</span></label>
+      <label class="check-item"><input type="checkbox" onchange="updateProgress(this)"><span>6. SSL Security (HTTPS) &amp; Full Site Backup Completed</span></label>
+
+      <button class="btn-reset" onclick="resetAll()">Reset Checklist</button>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress &amp; WooCommerce Developer. All Rights Reserved.
+  </footer>
+
+  <script>
+    function updateProgress(cb) {
+      cb.parentElement.classList.toggle('done', cb.checked);
+      const boxes = document.querySelectorAll('.check-item input');
+      const checked = Array.from(boxes).filter(b => b.checked).length;
+      const pct = Math.round((checked / boxes.length) * 100);
+      document.getElementById('progBar').style.width = pct + '%';
+      document.getElementById('progText').innerText = pct + '% Completed (' + checked + ' of ' + boxes.length + ')';
+    }
+
+    function resetAll() {
+      document.querySelectorAll('.check-item input').forEach(b => {
+        b.checked = false;
+        b.parentElement.classList.remove('done');
+      });
+      document.getElementById('progBar').style.width = '0%';
+      document.getElementById('progText').innerText = '0% Completed (0 of 6)';
+    }
+  </script>
+</body>
+</html>
