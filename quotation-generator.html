@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Quotation Generator — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f1f5f9; color: #0f172a; padding: 30px 6%; }
+  .layout { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+  .editor-box, .invoice-box { background: #ffffff; padding: 30px; border-radius: 14px; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  h2 { font-size: 22px; margin-bottom: 18px; color: #0f172a; }
+  label { display: block; font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 5px; }
+  input, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 14px; font-size: 14px; }
+  .btn-print { width: 100%; background: #059669; color: #ffffff; border: none; padding: 13px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+  .btn-print:hover { background: #047857; }
+  .inv-header { display: flex; justify-content: space-between; border-bottom: 2px solid #0f172a; padding-bottom: 16px; margin-bottom: 20px; }
+  .brand { font-size: 24px; font-weight: 800; color: #2563eb; }
+  .inv-title { text-align: right; }
+  .inv-title h3 { font-size: 20px; color: #0f172a; }
+  .meta { display: flex; justify-content: space-between; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+  th { background: #0f172a; color: #ffffff; text-align: left; padding: 10px 12px; font-size: 13px; }
+  td { padding: 12px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+  .total-row { text-align: right; font-size: 20px; font-weight: 800; color: #0f172a; margin-bottom: 20px; }
+  .terms { font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 14px; line-height: 1.5; }
+  @media print { .editor-box { display: none; } body { background: #ffffff; padding: 0; } .invoice-box { box-shadow: none; border: none; } }
+</style>
+</head>
+<body>
+  <div class="layout">
+    <div class="editor-box">
+      <h2>Quotation Details</h2>
+      <label>Client Name</label>
+      <input type="text" id="inClient" value="Preeti Parmarr" oninput="updateQuote()">
+
+      <label>Project / Company Name</label>
+      <input type="text" id="inCompany" value="Manufacturing Company Website" oninput="updateQuote()">
+
+      <label>Service Package</label>
+      <input type="text" id="inService" value="6-Page Responsive WordPress & Elementor Website" oninput="updateQuote()">
+
+      <label>Delivery Time</label>
+      <input type="text" id="inDays" value="5 Days" oninput="updateQuote()">
+
+      <label>Total Price (USD $)</label>
+      <input type="number" id="inPrice" value="250" oninput="updateQuote()">
+
+      <button class="btn-print" onclick="window.print()">Print / Save as PDF →</button>
+    </div>
+
+    <div class="invoice-box">
+      <div class="inv-header">
+        <div>
+          <div class="brand">ArifDev</div>
+          <div style="font-size: 12px; color: #64748b;">WordPress &amp; WooCommerce Developer</div>
+        </div>
+        <div class="inv-title">
+          <h3>QUOTATION</h3>
+          <div style="font-size: 12px; color: #64748b;">Date: Dec 18, 2026</div>
+        </div>
+      </div>
+
+      <div class="meta">
+        <div>
+          <strong>Prepared For:</strong><br>
+          <span id="outClient">Preeti Parmarr</span><br>
+          <span id="outCompany" style="color: #475569;">Manufacturing Company Website</span>
+        </div>
+        <div style="text-align: right;">
+          <strong>Prepared By:</strong><br>
+          Md. Arif Mia<br>
+          Savar, Dhaka, Bangladesh
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Service Description</th>
+            <th>Timeline</th>
+            <th style="text-align: right;">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td id="outService">6-Page Responsive WordPress &amp; Elementor Website</td>
+            <td id="outDays">5 Days</td>
+            <td id="outPrice" style="text-align: right; font-weight: 700;">$250.00</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="total-row">Total Quote: <span id="outTotal">$250.00</span></div>
+
+      <div class="terms">
+        <strong>Included Features:</strong> Mobile-Responsive Design, Speed Optimization, On-Page SEO Setup, Contact Form Integration &amp; 14 Days Free Post-Delivery Support.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function updateQuote() {
+      document.getElementById('outClient').innerText = document.getElementById('inClient').value || 'Client Name';
+      document.getElementById('outCompany').innerText = document.getElementById('inCompany').value || 'Company Name';
+      document.getElementById('outService').innerText = document.getElementById('inService').value || 'WordPress Website Development';
+      document.getElementById('outDays').innerText = document.getElementById('inDays').value || '5 Days';
+      const price = parseFloat(document.getElementById('inPrice').value) || 0;
+      const formatted = '$' + price.toFixed(2);
+      document.getElementById('outPrice').innerText = formatted;
+      document.getElementById('outTotal').innerText = formatted;
+    }
+  </script>
+</body>
+</html>
