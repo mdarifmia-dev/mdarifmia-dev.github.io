@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Reviews — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; display: flex; flex-direction: column; min-height: 100vh; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .main-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 50px 6%; }
+  h1 { font-size: 32px; margin-bottom: 8px; text-align: center; }
+  p.sub { color: #64748b; margin-bottom: 35px; text-align: center; }
+  .slider-card { background: #ffffff; max-width: 620px; width: 100%; padding: 38px; border-radius: 18px; border: 1px solid #e2e8f0; box-shadow: 0 10px 25px rgba(0,0,0,0.06); text-align: center; }
+  .stars { color: #f59e0b; font-size: 24px; margin-bottom: 16px; letter-spacing: 3px; }
+  .review-text { font-size: 18px; color: #334155; font-style: italic; line-height: 1.6; margin-bottom: 24px; min-height: 90px; }
+  .client-name { font-size: 19px; font-weight: 700; color: #0f172a; }
+  .client-role { font-size: 14px; color: #2563eb; font-weight: 600; margin-bottom: 26px; }
+  .controls { display: flex; justify-content: center; gap: 14px; }
+  .controls button { background: #2563eb; color: #ffffff; border: none; padding: 11px 22px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+  .controls button:hover { background: #1d4ed8; }
+  .counter { margin-top: 16px; font-size: 13px; color: #64748b; font-weight: 600; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">Portfolio</a>
+      <a href="cost-estimator.html">Cost Calculator</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="main-wrap">
+    <h1>What Clients Say About My Work</h1>
+    <p class="sub">Delivering fast, responsive, and reliable WordPress &amp; WooCommerce solutions</p>
+
+    <div class="slider-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text" id="reviewText">"Arif built our complete WooCommerce store ahead of schedule. The mobile layout is super clean and loading speed improved dramatically!"</p>
+      <div class="client-name" id="clientName">David Miller</div>
+      <div class="client-role" id="clientRole">E-Commerce Store Owner • USA</div>
+
+      <div class="controls">
+        <button onclick="prevReview()">← Previous</button>
+        <button onclick="nextReview()">Next →</button>
+      </div>
+      <div class="counter" id="slideCounter">Review 1 of 3</div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress &amp; WooCommerce Developer. All Rights Reserved.
+  </footer>
+
+  <script>
+    const reviews = [
+      {
+        text: '"Arif built our complete WooCommerce store ahead of schedule. The mobile layout is super clean and loading speed improved dramatically!"',
+        name: 'David Miller',
+        role: 'E-Commerce Store Owner • USA'
+      },
+      {
+        text: '"Excellent Elementor skills and great communication. He fixed our responsive header issues and set up the contact form within hours."',
+        name: 'Sarah Jenkins',
+        role: 'Marketing Consultant • UK'
+      },
+      {
+        text: '"Very dedicated WordPress developer! Delivered a modern business landing page with clean design and clear pricing tables."',
+        name: 'Tariq Rahman',
+        role: 'Agency Founder • Dhaka'
+      }
+    ];
+
+    let currentIndex = 0;
+
+    function updateSlide() {
+      document.getElementById('reviewText').innerText = reviews[currentIndex].text;
+      document.getElementById('clientName').innerText = reviews[currentIndex].name;
+      document.getElementById('clientRole').innerText = reviews[currentIndex].role;
+      document.getElementById('slideCounter').innerText = 'Review ' + (currentIndex + 1) + ' of ' + reviews.length;
+    }
+
+    function nextReview() {
+      currentIndex = (currentIndex + 1) % reviews.length;
+      updateSlide();
+    }
+
+    function prevReview() {
+      currentIndex = (currentIndex - 1 + reviews.length) % reviews.length;
+      updateSlide();
+    }
+  </script>
+</body>
+</html>
