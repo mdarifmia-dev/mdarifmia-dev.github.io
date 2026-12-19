@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WooCommerce Profit &amp; Margin Calculator — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .container { max-width: 1020px; margin: 45px auto; padding: 0 6%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+  .card { background: #ffffff; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  h2 { font-size: 22px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 5px; }
+  input { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 14px; font-size: 15px; }
+  .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+  .res-box { background: #f1f5f9; padding: 16px; border-radius: 12px; text-align: center; border: 1px solid #e2e8f0; }
+  .res-val { font-size: 26px; font-weight: 800; color: #059669; }
+  .res-lbl { font-size: 12px; font-weight: 700; color: #475569; }
+  .monthly-box { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; padding: 22px; border-radius: 12px; text-align: center; margin-bottom: 18px; }
+  .monthly-box span { font-size: 13px; color: #94a3b8; display: block; }
+  .monthly-box strong { font-size: 32px; color: #38bdf8; }
+  .btn-cta { display: block; text-align: center; background: #2563eb; color: #ffffff; padding: 13px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 45px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">Portfolio</a>
+      <a href="pricing.html">Packages</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>Store Product Inputs (USD $)</h2>
+      <label>Selling Price per Product ($)</label>
+      <input type="number" id="sellPrice" value="45" oninput="calcProfit()">
+
+      <label>Product Cost / Sourcing ($)</label>
+      <input type="number" id="costPrice" value="18" oninput="calcProfit()">
+
+      <label>Shipping &amp; Payment Fee per Order ($)</label>
+      <input type="number" id="shipCost" value="5" oninput="calcProfit()">
+
+      <label>Estimated Monthly Orders</label>
+      <input type="number" id="ordersCount" value="120" oninput="calcProfit()">
+    </div>
+
+    <div class="card">
+      <h2>Live WooCommerce Profit Summary</h2>
+      <div class="result-grid">
+        <div class="res-box">
+          <div class="res-val" id="netPerOrder">$22.00</div>
+          <div class="res-lbl">Net Profit / Order</div>
+        </div>
+        <div class="res-box">
+          <div class="res-val" id="marginPct">48.9%</div>
+          <div class="res-lbl">Profit Margin</div>
+        </div>
+      </div>
+
+      <div class="monthly-box">
+        <span>Estimated Monthly Net Profit</span>
+        <strong id="monthlyProfit">$2,640.00</strong>
+      </div>
+
+      <a href="contact.html" class="btn-cta">Build Your WooCommerce Store →</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress &amp; WooCommerce E-Commerce Developer. All Rights Reserved.
+  </footer>
+
+  <script>
+    function calcProfit() {
+      const sell = parseFloat(document.getElementById('sellPrice').value) || 0;
+      const cost = parseFloat(document.getElementById('costPrice').value) || 0;
+      const ship = parseFloat(document.getElementById('shipCost').value) || 0;
+      const orders = parseFloat(document.getElementById('ordersCount').value) || 0;
+
+      const profit = sell - cost - ship;
+      const margin = sell > 0 ? ((profit / sell) * 100).toFixed(1) : '0.0';
+      const monthly = profit * orders;
+
+      document.getElementById('netPerOrder').innerText = '$' + profit.toFixed(2);
+      document.getElementById('marginPct').innerText = margin + '%';
+      document.getElementById('monthlyProfit').innerText = '$' + monthly.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+  </script>
+</body>
+</html>
