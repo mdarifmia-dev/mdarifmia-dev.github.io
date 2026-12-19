@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Speed &amp; Mobile Audit Report — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .container { max-width: 1050px; margin: 45px auto; padding: 0 6%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+  .card { background: #ffffff; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  h2 { font-size: 22px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 5px; }
+  input, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 14px; font-size: 14px; }
+  .scores { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .score-box { background: #f1f5f9; padding: 18px; border-radius: 12px; text-align: center; border: 1px solid #e2e8f0; }
+  .score-num { font-size: 32px; font-weight: 800; color: #059669; }
+  .score-label { font-size: 13px; font-weight: 700; color: #475569; }
+  .audit-summary { background: #eff6ff; border-left: 4px solid #2563eb; padding: 16px; border-radius: 8px; font-size: 14px; color: #1e293b; margin-bottom: 18px; }
+  .btn-print { width: 100%; background: #2563eb; color: #ffffff; border: none; padding: 12px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 45px; }
+  @media print { nav, footer, .editor-card, .btn-print { display: none; } }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">Portfolio</a>
+      <a href="pricing.html">Packages</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card editor-card">
+      <h2>Client Website Audit Input</h2>
+      <label>Client Website URL</label>
+      <input type="text" id="inUrl" value="https://client-business-site.com" oninput="updateAudit()">
+
+      <label>Mobile Performance Score (0–100)</label>
+      <input type="number" id="inMobile" value="94" min="0" max="100" oninput="updateAudit()">
+
+      <label>Desktop Performance Score (0–100)</label>
+      <input type="number" id="inDesktop" value="98" min="0" max="100" oninput="updateAudit()">
+
+      <label>Primary Optimization Status</label>
+      <select id="inStatus" onchange="updateAudit()">
+        <option value="All images compressed (WebP), caching enabled, and render-blocking CSS/JS optimized for fast mobile loading.">Optimized &amp; Fast (Ready for Launch)</option>
+        <option value="Large unoptimized images and heavy plugins detected. Recommended image compression &amp; caching setup ($40 fix).">Needs Speed Optimization</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h2>Speed &amp; Mobile Audit Report</h2>
+      <p style="font-size: 13px; color: #64748b; margin-bottom: 16px;">Audited URL: <strong id="outUrl">https://client-business-site.com</strong></p>
+
+      <div class="scores">
+        <div class="score-box">
+          <div class="score-num" id="outMobile">94/100</div>
+          <div class="score-label">Mobile Speed</div>
+        </div>
+        <div class="score-box">
+          <div class="score-num" id="outDesktop">98/100</div>
+          <div class="score-label">Desktop Speed</div>
+        </div>
+      </div>
+
+      <div class="audit-summary" id="outStatus">
+        All images compressed (WebP), caching enabled, and render-blocking CSS/JS optimized for fast mobile loading.
+      </div>
+
+      <button class="btn-print" onclick="window.print()">Download Audit Report (PDF) →</button>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress Speed &amp; Performance Specialist. All Rights Reserved.
+  </footer>
+
+  <script>
+    function updateAudit() {
+      document.getElementById('outUrl').innerText = document.getElementById('inUrl').value || 'https://example.com';
+      const m = document.getElementById('inMobile').value || 0;
+      const d = document.getElementById('inDesktop').value || 0;
+      document.getElementById('outMobile').innerText = m + '/100';
+      document.getElementById('outDesktop').innerText = d + '/100';
+      document.getElementById('outStatus').innerText = document.getElementById('inStatus').value;
+    }
+  </script>
+</body>
+</html>
