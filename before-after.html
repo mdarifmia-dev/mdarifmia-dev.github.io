@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Redesign Showcase — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .container { max-width: 960px; margin: 45px auto; padding: 0 6%; text-align: center; }
+  h1 { font-size: 32px; margin-bottom: 10px; }
+  p.sub { color: #64748b; margin-bottom: 28px; }
+  .toggle-btns { display: inline-flex; background: #e2e8f0; padding: 5px; border-radius: 10px; margin-bottom: 30px; gap: 6px; }
+  .toggle-btns button { border: none; padding: 10px 22px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; background: transparent; color: #475569; transition: 0.3s; }
+  .toggle-btns button.active { background: #2563eb; color: #ffffff; box-shadow: 0 4px 10px rgba(37,99,235,0.25); }
+  .preview-frame { border-radius: 16px; overflow: hidden; border: 2px solid #cbd5e1; box-shadow: 0 12px 30px rgba(0,0,0,0.08); text-align: left; }
+  .old-site { background: #e5e5e5; color: #333333; padding: 45px; font-family: 'Times New Roman', serif; }
+  .old-site h2 { font-size: 26px; text-decoration: underline; margin-bottom: 12px; }
+  .old-site p { margin-bottom: 16px; }
+  .old-site .bad-badge { display: inline-block; background: #dc2626; color: #ffffff; padding: 4px 10px; font-family: sans-serif; font-size: 12px; font-weight: 700; margin-bottom: 14px; }
+  .new-site { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; padding: 55px 45px; }
+  .new-site .good-badge { display: inline-block; background: rgba(56, 189, 248, 0.2); color: #38bdf8; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 14px; }
+  .new-site h2 { font-size: 34px; margin-bottom: 12px; }
+  .new-site p { color: #cbd5e1; max-width: 600px; margin-bottom: 24px; }
+  .new-site a { display: inline-block; background: #2563eb; color: #ffffff; padding: 12px 26px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 28px; }
+  .m-box { background: #ffffff; padding: 18px; border-radius: 12px; border: 1px solid #e2e8f0; }
+  .m-box strong { display: block; font-size: 22px; color: #059669; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 50px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">Portfolio</a>
+      <a href="pricing.html">Packages</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Website Redesign: Before vs. After</h1>
+    <p class="sub">Switch between the outdated version and my modern WordPress &amp; Elementor redesign</p>
+
+    <div class="toggle-btns">
+      <button id="btnAfter" class="active" onclick="showView('after')">✨ After Redesign (Modern)</button>
+      <button id="btnBefore" onclick="showView('before')">⚠️ Before (Outdated Site)</button>
+    </div>
+
+    <div class="preview-frame">
+      <div id="afterView" class="new-site">
+        <div class="good-badge">✓ Mobile-First • 96/100 Speed Score • High Conversion</div>
+        <h2>Grow Your Business With a Modern Digital Presence</h2>
+        <p>Clean UI/UX, fast mobile loading, clear call-to-action buttons, and seamless lead capture built with WordPress &amp; Elementor.</p>
+        <a href="contact.html">Request Your Website Redesign →</a>
+      </div>
+
+      <div id="beforeView" class="old-site" style="display: none;">
+        <div class="bad-badge">✕ Not Mobile-Friendly • Slow 38/100 Speed • No Clear CTA</div>
+        <h2>Welcome to Our Company Website</h2>
+        <p>Outdated layout, tiny unreadable text on mobile phones, broken alignment, and slow loading speed causing visitors to leave immediately.</p>
+        <button style="padding: 6px 12px;">Click Here</button>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="m-box"><strong>+145%</strong>Mobile Engagement</div>
+      <div class="m-box"><strong>1.2 sec</strong>Average Load Time</div>
+      <div class="m-box"><strong>100%</strong>Responsive Layout</div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress Redesign &amp; Conversion Specialist. All Rights Reserved.
+  </footer>
+
+  <script>
+    function showView(mode) {
+      document.getElementById('afterView').style.display = mode === 'after' ? 'block' : 'none';
+      document.getElementById('beforeView').style.display = mode === 'before' ? 'block' : 'none';
+      document.getElementById('btnAfter').classList.toggle('active', mode === 'after');
+      document.getElementById('btnBefore').classList.toggle('active', mode === 'before');
+    }
+  </script>
+</body>
+</html>
