@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Timeline &amp; Delivery Planner — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .container { max-width: 1020px; margin: 45px auto; padding: 0 6%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+  .card { background: #ffffff; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  h2 { font-size: 22px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 6px; }
+  select, input { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+  .step { border-left: 3px solid #2563eb; padding-left: 16px; margin-bottom: 16px; }
+  .step span { font-size: 12px; font-weight: 700; color: #2563eb; display: block; }
+  .step strong { font-size: 16px; color: #0f172a; }
+  .step p { font-size: 13px; color: #64748b; }
+  .btn-cta { display: block; text-align: center; background: #2563eb; color: #ffffff; padding: 13px; border-radius: 8px; text-decoration: none; font-weight: 700; margin-top: 10px; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 45px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">Portfolio</a>
+      <a href="pricing.html">Packages</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>Configure Project Schedule</h2>
+      <label>Select Project Package</label>
+      <select id="pkgDays" onchange="buildTimeline()">
+        <option value="3">High-Converting Landing Page (3 Days)</option>
+        <option value="5" selected>5-Page Business Website (5 Days)</option>
+        <option value="7">Full WooCommerce E-Commerce Store (7 Days)</option>
+      </select>
+
+      <label>Project Start Date</label>
+      <input type="date" id="startDate" onchange="buildTimeline()">
+
+      <p style="font-size: 13px; color: #475569; background: #f1f5f9; padding: 12px; border-radius: 8px;">
+        <strong>Note:</strong> Daily progress previews are shared via live staging link so you can review every milestone on time.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Estimated Delivery Roadmap</h2>
+      <div class="step">
+        <span id="d1">Day 1</span>
+        <strong>1. Structure, Wireframe &amp; Setup</strong>
+        <p>WordPress setup, layout architecture &amp; brand styling.</p>
+      </div>
+      <div class="step">
+        <span id="d2">Day 2–3</span>
+        <strong>2. Core Page &amp; Feature Development</strong>
+        <p>Responsive sections, forms, or WooCommerce store setup.</p>
+      </div>
+      <div class="step">
+        <span id="d3">Day 4</span>
+        <strong>3. Mobile, Speed &amp; SEO Quality Check</strong>
+        <p>Cross-device testing, image optimization &amp; basic SEO.</p>
+      </div>
+      <div class="step" style="border-color: #059669;">
+        <span id="d4" style="color: #059669;">Day 5 — Launch Day</span>
+        <strong>4. Final Review &amp; Live Deployment</strong>
+        <p>Client revisions completed &amp; website goes live.</p>
+      </div>
+
+      <a href="contact.html" class="btn-cta">Reserve Your Project Slot →</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress &amp; WooCommerce Developer. All Rights Reserved.
+  </footer>
+
+  <script>
+    const input = document.getElementById('startDate');
+    input.valueAsDate = new Date();
+
+    function addDays(base, days) {
+      const res = new Date(base);
+      res.setDate(res.getDate() + days);
+      return res.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function buildTimeline() {
+      const total = parseInt(document.getElementById('pkgDays').value);
+      const start = input.value ? new Date(input.value) : new Date();
+
+      document.getElementById('d1').innerText = 'Milestone 1 • ' + addDays(start, 1);
+      document.getElementById('d2').innerText = 'Milestone 2 • ' + addDays(start, Math.ceil(total * 0.6));
+      document.getElementById('d3').innerText = 'Milestone 3 • ' + addDays(start, total - 1);
+      document.getElementById('d4').innerText = 'Final Launch • ' + addDays(start, total);
+    }
+    buildTimeline();
+  </script>
+</body>
+</html>
