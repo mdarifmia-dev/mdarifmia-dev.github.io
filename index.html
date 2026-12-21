@@ -3,44 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Md. Arif Mia — WordPress &amp; WooCommerce Developer</title>
+<title>Md. Arif Mia — WordPress, Elementor &amp; WooCommerce Developer</title>
 <style>
   * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
   body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
-  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 100; }
   .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
   .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
   .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
   .nav-links a:hover { color: #38bdf8; }
-  .hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; text-align: center; padding: 75px 8%; }
-  .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 6px 16px; border-radius: 30px; font-size: 13px; font-weight: 700; margin-bottom: 16px; border: 1px solid rgba(56, 189, 248, 0.3); }
-  .hero h1 { font-size: 40px; margin-bottom: 14px; }
-  .hero p { max-width: 680px; margin: 0 auto 28px; color: #cbd5e1; font-size: 17px; }
+  .hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; padding: 75px 8%; text-align: center; }
+  .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 6px 16px; border-radius: 30px; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
+  .hero h1 { font-size: 40px; max-width: 820px; margin: 0 auto 16px; line-height: 1.25; }
+  .hero p { color: #cbd5e1; max-width: 660px; margin: 0 auto 30px; font-size: 17px; }
   .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-  .btn-primary { background: #2563eb; color: #ffffff; padding: 13px 26px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.3s; }
+  .btn-primary { background: #2563eb; color: #ffffff; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.3s; }
   .btn-primary:hover { background: #1d4ed8; }
-  .btn-outline { border: 2px solid #38bdf8; color: #38bdf8; padding: 11px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.3s; }
+  .btn-outline { border: 2px solid #38bdf8; color: #38bdf8; padding: 12px 26px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.3s; }
   .btn-outline:hover { background: #38bdf8; color: #0f172a; }
-  .section { padding: 60px 8%; max-width: 1200px; margin: 0 auto; }
-  .section-title { text-align: center; font-size: 30px; margin-bottom: 10px; }
-  .section-sub { text-align: center; color: #64748b; margin-bottom: 40px; }
+  .section { max-width: 1150px; margin: 60px auto; padding: 0 6%; }
+  .section-title { text-align: center; margin-bottom: 40px; }
+  .section-title h2 { font-size: 32px; margin-bottom: 8px; }
+  .section-title p { color: #64748b; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-  .card { background: #ffffff; border-radius: 14px; padding: 26px; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; }
-  .card span { font-size: 12px; font-weight: 700; color: #2563eb; background: #eff6ff; padding: 4px 10px; border-radius: 20px; width: fit-content; margin-bottom: 12px; }
+  .card { background: #ffffff; padding: 28px; border-radius: 14px; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; }
+  .tag { font-size: 12px; font-weight: 700; color: #2563eb; background: #eff6ff; padding: 4px 10px; border-radius: 20px; width: fit-content; margin-bottom: 12px; }
   .card h3 { font-size: 20px; margin-bottom: 10px; }
   .card p { color: #475569; font-size: 14px; margin-bottom: 18px; }
   .card a { color: #2563eb; font-weight: 700; text-decoration: none; font-size: 14px; }
   .card a:hover { text-decoration: underline; }
-  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 24px; font-size: 14px; margin-top: 40px; }
+  .center-cta { text-align: center; margin-top: 36px; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 26px; font-size: 14px; margin-top: 60px; }
 </style>
 </head>
 <body>
   <nav>
     <div class="logo">ArifDev</div>
     <div class="nav-links">
-      <a href="portfolio-filter.html">Portfolio</a>
-      <a href="cost-estimator.html">Cost Calculator</a>
-      <a href="currency-converter.html">USD–BDT Converter</a>
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">All Projects (12)</a>
       <a href="pricing.html">Packages</a>
       <a href="testimonials.html">Reviews</a>
       <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
@@ -48,79 +49,84 @@
   </nav>
 
   <section class="hero">
-    <div class="badge">Available for Freelance &amp; Remote Projects</div>
-    <h1>Hi, I'm Md. Arif Mia</h1>
-    <p>WordPress, Elementor &amp; WooCommerce Developer building fast, mobile-first, conversion-focused business websites and online stores.</p>
+    <div class="badge">Available for Freelance &amp; Agency WordPress Projects</div>
+    <h1>I Build Fast, Mobile-Responsive WordPress &amp; WooCommerce Websites</h1>
+    <p>Hi, I'm Md. Arif Mia. I help businesses, startups, and agencies launch high-converting landing pages, custom Elementor websites, and complete WooCommerce online stores.</p>
     <div class="hero-btns">
-      <a href="portfolio-filter.html" class="btn-primary">Explore Interactive Projects</a>
-      <a href="pricing.html" class="btn-outline">View Packages &amp; FAQ</a>
+      <a href="portfolio-filter.html" class="btn-primary">Explore All 12 Projects &amp; Apps →</a>
+      <a href="contact.html" class="btn-outline">Start Your Project</a>
     </div>
   </section>
 
   <section class="section">
-    <h2 class="section-title">Featured Live Projects &amp; Web Apps</h2>
-    <p class="section-sub">Click any card below to test live demos built with WordPress, Elementor, HTML5, CSS3 &amp; JavaScript</p>
+    <div class="section-title">
+      <h2>Featured Live Projects &amp; Interactive Client Tools</h2>
+      <p>Click any project below to test live e-commerce demos, speed audits, and business calculators</p>
+    </div>
 
     <div class="grid">
       <div class="card">
         <div>
-          <span>WordPress &amp; WooCommerce</span>
+          <span class="tag">WordPress &amp; WooCommerce</span>
           <h3>Arif Online Fashion Store</h3>
-          <p>Responsive online store with product variations, cart, checkout flow, and WhatsApp chat integration.</p>
+          <p>Full WooCommerce e-commerce store with product variations, cart, checkout flow, flash sale banner, and WhatsApp chat.</p>
         </div>
         <a href="https://cool-fairy-f031c1.netlify.app" target="_blank">View Live Store Demo →</a>
-
       </div>
 
       <div class="card">
         <div>
-          <span>JavaScript Web App</span>
-          <h3>Interactive Project Filter</h3>
-          <p>Dynamic portfolio showcase allowing clients to filter projects by WordPress, WooCommerce, and JavaScript.</p>
+          <span class="tag">WordPress Redesign</span>
+          <h3>Before vs. After Website Redesign</h3>
+          <p>Interactive showcase comparing outdated layouts against modern, high-converting mobile-first Elementor websites.</p>
         </div>
-        <a href="portfolio-filter.html">Launch Interactive Portfolio →</a>
+        <a href="before-after.html">Test Redesign Comparison →</a>
       </div>
 
       <div class="card">
         <div>
-          <span>JavaScript Calculator</span>
-          <h3>Instant Website Cost Estimator</h3>
-          <p>Real-time project pricing calculator for landing pages, business websites, and e-commerce stores.</p>
+          <span class="tag">Performance &amp; Speed</span>
+          <h3>Speed &amp; Mobile Audit Report</h3>
+          <p>Client-ready website performance and mobile speed report generator with instant downloadable PDF export.</p>
         </div>
-        <a href="cost-estimator.html">Open Cost Calculator →</a>
+        <a href="speed-audit.html">Open Speed Audit Tool →</a>
       </div>
 
       <div class="card">
         <div>
-          <span>Client Business Tool</span>
+          <span class="tag">E-Commerce Profit Tool</span>
+          <h3>WooCommerce Profit &amp; Margin Calculator</h3>
+          <p>Interactive store profitability calculator estimating net profit per order, profit margin %, and monthly revenue.</p>
+        </div>
+        <a href="ecom-calculator.html">Open Store Profit Calculator →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">Client Business Tool</span>
           <h3>Project Quotation &amp; PDF Generator</h3>
-          <p>Interactive quotation builder generating clean, printable PDF proposals for client projects.</p>
+          <p>Real-time quotation builder generating clean, printable PDF proposals for client website and store projects.</p>
         </div>
         <a href="quotation-generator.html">Open Quotation Generator →</a>
       </div>
 
       <div class="card">
         <div>
-          <span>Quality Assurance App</span>
-          <h3>Client Website Launch Checklist</h3>
-          <p>Interactive onboarding and pre-launch quality checklist with live completion progress bar.</p>
+          <span class="tag">Project Management</span>
+          <h3>Project Timeline &amp; Delivery Planner</h3>
+          <p>Automated project milestone and launch date roadmap generator for landing pages and WooCommerce stores.</p>
         </div>
-        <a href="checklist.html">Open Launch Checklist →</a>
+        <a href="timeline-planner.html">Open Timeline Planner →</a>
       </div>
+    </div>
 
-      <div class="card">
-        <div>
-          <span>Live API Integration</span>
-          <h3>USD ($) to BDT (৳) Converter</h3>
-          <p>Real-time exchange rate calculator fetching live market data via REST API.</p>
-        </div>
-        <a href="currency-converter.html">Open Currency Converter →</a>
-      </div>
+    <div class="center-cta">
+      <a href="portfolio-filter.html" class="btn-primary">View All 12 Projects &amp; Web Apps →</a>
     </div>
   </section>
 
   <footer>
-    &copy; 2026 Md. Arif Mia | WordPress &amp; WooCommerce Developer • Savar, Dhaka, Bangladesh
+    &copy; 2026 Md. Arif Mia | WordPress, Elementor &amp; WooCommerce Developer. All Rights Reserved.
   </footer>
 </body>
 </html>
