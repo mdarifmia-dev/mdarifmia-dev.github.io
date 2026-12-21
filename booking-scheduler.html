@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Consultation &amp; Appointment Booking — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .container { max-width: 1000px; margin: 45px auto; padding: 0 6%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+  .card { background: #ffffff; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  h2 { font-size: 22px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 5px; }
+  input, select { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 14px; font-size: 14px; }
+  .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  .slot-btn { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; color: #334155; }
+  .slot-btn.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+  .btn-submit { width: 100%; background: #2563eb; color: #ffffff; border: none; padding: 13px; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .btn-submit:hover { background: #1d4ed8; }
+  .ticket { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; padding: 26px; border-radius: 14px; }
+  .ticket .badge { display: inline-block; background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
+  .ticket h3 { font-size: 22px; margin-bottom: 14px; color: #38bdf8; }
+  .ticket p { font-size: 14px; color: #cbd5e1; margin-bottom: 8px; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 45px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">All Projects (12)</a>
+      <a href="pricing.html">Packages</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>Book a Free 15-Min Discovery Call</h2>
+      <label>Your Name</label>
+      <input type="text" id="clientName" placeholder="e.g. John Smith" value="Alex Morgan">
+
+      <label>Project Type</label>
+      <select id="projectType">
+        <option>Business Website (WordPress &amp; Elementor)</option>
+        <option>Full WooCommerce Online Store</option>
+        <option>Website Speed &amp; Bug Fixing</option>
+      </select>
+
+      <label>Preferred Date</label>
+      <input type="date" id="bookDate">
+
+      <label>Select Time Slot (EST / USA Time)</label>
+      <div class="slots">
+        <button type="button" class="slot-btn active" onclick="pickSlot('10:00 AM', this)">10:00 AM</button>
+        <button type="button" class="slot-btn" onclick="pickSlot('01:30 PM', this)">01:30 PM</button>
+        <button type="button" class="slot-btn" onclick="pickSlot('04:00 PM', this)">04:00 PM</button>
+      </div>
+
+      <button class="btn-submit" onclick="confirmBooking()">Confirm Appointment →</button>
+    </div>
+
+    <div class="card">
+      <h2>Instant Booking Confirmation</h2>
+      <div class="ticket">
+        <span class="badge" id="statusBadge">● Ready to Confirm</span>
+        <h3 id="outService">Business Website (WordPress &amp; Elementor)</h3>
+        <p><strong>Client:</strong> <span id="outName">Alex Morgan</span></p>
+        <p><strong>Date:</strong> <span id="outDate">Tomorrow</span></p>
+        <p><strong>Time Slot:</strong> <span id="outTime">10:00 AM EST</span></p>
+        <p><strong>Developer:</strong> Md. Arif Mia (WordPress Specialist)</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress, Elementor &amp; WooCommerce Developer. All Rights Reserved.
+  </footer>
+
+  <script>
+    let chosenSlot = '10:00 AM';
+    const dInput = document.getElementById('bookDate');
+    dInput.valueAsDate = new Date(Date.now() + 86400000);
+    document.getElementById('outDate').innerText = dInput.value;
+
+    function pickSlot(time, btn) {
+      chosenSlot = time;
+      document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function confirmBooking() {
+      document.getElementById('outName').innerText = document.getElementById('clientName').value || 'Valued Client';
+      document.getElementById('outService').innerText = document.getElementById('projectType').value;
+      document.getElementById('outDate').innerText = dInput.value;
+      document.getElementById('outTime').innerText = chosenSlot + ' EST';
+      document.getElementById('statusBadge').innerText = '✓ Appointment Confirmed';
+    }
+  </script>
+</body>
+</html>
