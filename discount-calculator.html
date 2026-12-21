@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flash Sale &amp; Coupon Discount Calculator — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .container { max-width: 1000px; margin: 45px auto; padding: 0 6%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+  .card { background: #ffffff; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  h2 { font-size: 22px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 6px; }
+  input { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 16px; font-size: 15px; }
+  .presets { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .presets button { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .presets button:hover { background: #2563eb; color: #ffffff; }
+  .summary-box { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; padding: 24px; border-radius: 14px; text-align: center; margin-bottom: 18px; }
+  .old-price { text-decoration: line-through; color: #94a3b8; font-size: 18px; }
+  .final-price { font-size: 38px; font-weight: 800; color: #38bdf8; margin: 6px 0; }
+  .saved-badge { display: inline-block; background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+  .btn-cta { display: block; text-align: center; background: #2563eb; color: #ffffff; padding: 13px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 45px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">Portfolio</a>
+      <a href="pricing.html">Packages</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>Campaign &amp; Product Pricing</h2>
+      <label>Regular Product Price ($)</label>
+      <input type="number" id="regPrice" value="120" oninput="calcDiscount()">
+
+      <label>Flash Sale Discount (%)</label>
+      <input type="number" id="discPct" value="25" min="0" max="95" oninput="calcDiscount()">
+
+      <div class="presets">
+        <button onclick="setDisc(10)">10% OFF</button>
+        <button onclick="setDisc(25)">25% OFF</button>
+        <button onclick="setDisc(40)">40% Flash Sale</button>
+        <button onclick="setDisc(50)">50% Clearance</button>
+      </div>
+
+      <label>Extra Promo Coupon Code ($ Off)</label>
+      <input type="number" id="couponFlat" value="10" min="0" oninput="calcDiscount()">
+    </div>
+
+    <div class="card">
+      <h2>Customer Checkout Price Preview</h2>
+      <div class="summary-box">
+        <div class="old-price" id="outOld">$120.00</div>
+        <div class="final-price" id="outFinal">$80.00</div>
+        <div class="saved-badge" id="outSaved">Customer Saves $40.00 (33.3%)</div>
+      </div>
+
+      <a href="contact.html" class="btn-cta">Add Custom Store Features →</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress &amp; WooCommerce Developer. All Rights Reserved.
+  </footer>
+
+  <script>
+    function setDisc(pct) {
+      document.getElementById('discPct').value = pct;
+      calcDiscount();
+    }
+    function calcDiscount() {
+      const reg = parseFloat(document.getElementById('regPrice').value) || 0;
+      const pct = parseFloat(document.getElementById('discPct').value) || 0;
+      const flat = parseFloat(document.getElementById('couponFlat').value) || 0;
+
+      const afterPct = reg - (reg * (pct / 100));
+      const finalVal = Math.max(0, afterPct - flat);
+      const saved = reg - finalVal;
+      const totalPct = reg > 0 ? ((saved / reg) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('outOld').innerText = '$' + reg.toFixed(2);
+      document.getElementById('outFinal').innerText = '$' + finalVal.toFixed(2);
+      document.getElementById('outSaved').innerText = 'Customer Saves $' + saved.toFixed(2) + ' (' + totalPct + '%)';
+    }
+  </script>
+</body>
+</html>
