@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Sitemap &amp; Page Structure Planner — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .container { max-width: 1020px; margin: 45px auto; padding: 0 6%; }
+  .header { text-align: center; margin-bottom: 30px; }
+  .header h1 { font-size: 32px; margin-bottom: 8px; }
+  .header p { color: #64748b; }
+  .tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+  .tabs button { background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 10px 20px; border-radius: 30px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.25s; }
+  .tabs button.active, .tabs button:hover { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+  .map-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .page-card { background: #ffffff; padding: 22px; border-radius: 14px; border-top: 4px solid #2563eb; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+  .page-card h3 { font-size: 18px; margin-bottom: 12px; color: #0f172a; }
+  .page-card ul { list-style: none; }
+  .page-card li { font-size: 13px; color: #475569; padding: 5px 0; border-bottom: 1px dashed #e2e8f0; }
+  .page-card li:last-child { border-bottom: none; }
+  .cta-bar { text-align: center; margin-top: 34px; }
+  .btn-cta { display: inline-block; background: #2563eb; color: #ffffff; padding: 13px 28px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 50px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">All Projects (14)</a>
+      <a href="pricing.html">Packages</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="header">
+      <h1>Website Sitemap &amp; Page Structure Planner</h1>
+      <p>Select your website type to preview the recommended navigation and page sections</p>
+    </div>
+
+    <div class="tabs">
+      <button class="active" onclick="loadMap('business', this)">Corporate Business Website</button>
+      <button onclick="loadMap('ecommerce', this)">WooCommerce Online Store</button>
+      <button onclick="loadMap('landing', this)">High-Converting Landing Page</button>
+    </div>
+
+    <div class="map-grid" id="mapGrid"></div>
+
+    <div class="cta-bar">
+      <a href="contact.html" class="btn-cta">Build This Website Structure →</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress &amp; Elementor Architect. All Rights Reserved.
+  </footer>
+
+  <script>
+    const plans = {
+      business: [
+        { title: '1. Home Page', items: ['Hero Value Banner & CTA', 'Key Services Overview', 'Client Trust Logos & Stats', 'Featured Case Studies', 'Quick Inquiry Banner'] },
+        { title: '2. About Us', items: ['Company Mission & Story', 'Leadership & Team Grid', 'Core Values & Process', 'Certifications & Awards'] },
+        { title: '3. Services', items: ['Detailed Service Breakdown', 'Pricing Tiers & Packages', 'Step-by-Step Workflow', 'Service FAQ Accordion'] },
+        { title: '4. Contact & Quote', items: ['Interactive Contact Form', 'Direct WhatsApp & Phone', 'Google Map & Office Hours', 'Free Consultation Booking'] }
+      ],
+      ecommerce: [
+        { title: '1. Storefront Home', items: ['Flash Sale Hero Slider', 'Featured Product Categories', 'Best-Selling Products Grid', 'Customer Reviews & Trust Badges'] },
+        { title: '2. Shop & Filters', items: ['Category & Price Filter', 'Size & Color Variations', 'Quick View & Wishlist', 'Mobile Sticky Add-to-Cart'] },
+        { title: '3. Cart & Checkout', items: ['Slide-Out Mini Cart', 'Coupon & Discount Box', 'One-Page Fast Checkout', 'Order Confirmation & Tracking'] },
+        { title: '4. Customer Support', items: ['Shipping & Return Policy', 'Size Guide & Product FAQ', 'Live WhatsApp Order Help', 'Contact Store Support'] }
+      ],
+      landing: [
+        { title: '1. Above the Fold', items: ['Attention-Grabbing Headline', 'Benefit Sub-headline', 'Primary Action Button', 'Product / Service Mockup'] },
+        { title: '2. Social Proof', items: ['Verified Buyer Testimonials', '5-Star Rating Summary', 'Before vs. After Results', 'Media & Partner Mentions'] },
+        { title: '3. Offer & Features', items: ['3-Column Core Benefits', 'Comparison Table', 'Money-Back Guarantee Badge', 'Limited-Time Bonus Offer'] },
+        { title: '4. Lead Capture', items: ['Short High-Converting Form', 'Objection-Handling FAQ', 'Final Urgency CTA Banner', 'Privacy & Security Footer'] }
+      ]
+    };
+
+    function loadMap(type, btn) {
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const grid = document.getElementById('mapGrid');
+      grid.innerHTML = plans[type].map(p => `
+        <div class="page-card">
+          <h3>${p.title}</h3>
+          <ul>${p.items.map(i => `<li>✓ ${i}</li>`).join('')}</ul>
+        </div>
+      `).join('');
+    }
+    loadMap('business');
+  </script>
+</body>
+</html>
