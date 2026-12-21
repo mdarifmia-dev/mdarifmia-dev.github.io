@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monthly Website Maintenance Plan — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .container { max-width: 1020px; margin: 45px auto; padding: 0 6%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+  .card { background: #ffffff; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  h2 { font-size: 22px; margin-bottom: 16px; }
+  .opt { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 12px; cursor: pointer; }
+  .opt input { width: 18px; height: 18px; margin-right: 10px; cursor: pointer; }
+  .opt label { display: flex; align-items: center; font-weight: 600; font-size: 14px; cursor: pointer; }
+  .opt span { font-weight: 700; color: #2563eb; font-size: 14px; }
+  .billing-toggle { display: flex; gap: 10px; margin-bottom: 18px; }
+  .billing-toggle button { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-weight: 700; cursor: pointer; background: #f1f5f9; }
+  .billing-toggle button.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+  .price-box { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; padding: 26px; border-radius: 14px; text-align: center; margin-bottom: 18px; }
+  .price-box span { font-size: 13px; color: #94a3b8; display: block; }
+  .price-box strong { font-size: 40px; color: #38bdf8; }
+  .btn-cta { display: block; text-align: center; background: #2563eb; color: #ffffff; padding: 13px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 45px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">Portfolio</a>
+      <a href="pricing.html">Packages</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>Build Your Custom Care Plan</h2>
+      <div class="opt">
+        <label><input type="checkbox" class="srv" value="25" checked onchange="calcPlan()"> Weekly Cloud Backups &amp; Updates</label>
+        <span>+$25/mo</span>
+      </div>
+      <div class="opt">
+        <label><input type="checkbox" class="srv" value="20" checked onchange="calcPlan()"> 24/7 Malware &amp; Security Guard</label>
+        <span>+$20/mo</span>
+      </div>
+      <div class="opt">
+        <label><input type="checkbox" class="srv" value="25" onchange="calcPlan()"> Monthly Speed &amp; Core Web Vitals</label>
+        <span>+$25/mo</span>
+      </div>
+      <div class="opt">
+        <label><input type="checkbox" class="srv" value="30" onchange="calcPlan()"> Unlimited Small Content Edits</label>
+        <span>+$30/mo</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Your Maintenance Retainer</h2>
+      <div class="billing-toggle">
+        <button id="btnMonthly" class="active" onclick="setCycle('monthly')">Monthly Billing</button>
+        <button id="btnYearly" onclick="setCycle('yearly')">Yearly (Save 20%)</button>
+      </div>
+
+      <div class="price-box">
+        <span id="cycleLabel">Estimated Monthly Retainer</span>
+        <strong id="totalFee">$45/mo</strong>
+      </div>
+
+      <a href="contact.html" class="btn-cta">Start Monthly Care Plan →</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress Care &amp; Maintenance Specialist. All Rights Reserved.
+  </footer>
+
+  <script>
+    let cycle = 'monthly';
+    function setCycle(c) {
+      cycle = c;
+      document.getElementById('btnMonthly').classList.toggle('active', c === 'monthly');
+      document.getElementById('btnYearly').classList.toggle('active', c === 'yearly');
+      calcPlan();
+    }
+    function calcPlan() {
+      let base = 0;
+      document.querySelectorAll('.srv:checked').forEach(el => base += parseInt(el.value));
+      if (cycle === 'yearly') {
+        const discounted = Math.round(base * 0.8);
+        document.getElementById('cycleLabel').innerText = 'Yearly Plan (20% Off — Billed Annually)';
+        document.getElementById('totalFee').innerText = '$' + discounted + '/mo';
+      } else {
+        document.getElementById('cycleLabel').innerText = 'Estimated Monthly Retainer';
+        document.getElementById('totalFee').innerText = '$' + base + '/mo';
+      }
+    }
+  </script>
+</body>
+</html>
