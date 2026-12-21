@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WordPress Bug &amp; Error Fix Estimator — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .container { max-width: 1000px; margin: 45px auto; padding: 0 6%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+  .card { background: #ffffff; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  h2 { font-size: 22px; margin-bottom: 16px; }
+  .issue { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 12px; }
+  .issue label { display: flex; align-items: center; font-weight: 600; font-size: 14px; cursor: pointer; }
+  .issue input { width: 18px; height: 18px; margin-right: 10px; cursor: pointer; }
+  .issue span { font-weight: 700; color: #2563eb; font-size: 14px; }
+  .quote-box { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; padding: 26px; border-radius: 14px; text-align: center; margin-bottom: 18px; }
+  .quote-box span { font-size: 13px; color: #94a3b8; display: block; }
+  .quote-box strong { font-size: 40px; color: #38bdf8; display: block; margin: 6px 0; }
+  .fast-badge { display: inline-block; background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+  .btn-cta { display: block; text-align: center; background: #2563eb; color: #ffffff; padding: 13px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 45px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">Portfolio</a>
+      <a href="pricing.html">Packages</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>Select Website Issues to Fix</h2>
+      <div class="issue">
+        <label><input type="checkbox" class="bug" value="25" checked onchange="calcFix()"> Elementor Layout / Mobile Alignment Fix</label>
+        <span>$25</span>
+      </div>
+      <div class="issue">
+        <label><input type="checkbox" class="bug" value="30" onchange="calcFix()"> Plugin Conflict / Critical Error Fix</label>
+        <span>$30</span>
+      </div>
+      <div class="issue">
+        <label><input type="checkbox" class="bug" value="35" onchange="calcFix()"> WooCommerce Cart / Checkout Issue</label>
+        <span>$35</span>
+      </div>
+      <div class="issue">
+        <label><input type="checkbox" class="bug" value="20" onchange="calcFix()"> Contact Form / Email Delivery Fix</label>
+        <span>$20</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Instant Repair Quote</h2>
+      <div class="quote-box">
+        <span>Estimated Fix Cost</span>
+        <strong id="fixTotal">$25</strong>
+        <div class="fast-badge" id="fixTime">⚡ Express Delivery: Within 24 Hours</div>
+      </div>
+      <a href="contact.html" class="btn-cta">Request Urgent Bug Fix Now →</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress Bug Fixing &amp; Troubleshooting Specialist. All Rights Reserved.
+  </footer>
+
+  <script>
+    function calcFix() {
+      let sum = 0;
+      let count = 0;
+      document.querySelectorAll('.bug:checked').forEach(b => {
+        sum += parseInt(b.value);
+        count++;
+      });
+      document.getElementById('fixTotal').innerText = '$' + sum;
+      document.getElementById('fixTime').innerText = count > 2 ? '⚡ Delivery: 24–48 Hours' : '⚡ Express Delivery: Within 24 Hours';
+    }
+  </script>
+</body>
+</html>
