@@ -6,27 +6,28 @@
 <title>Hire Me &amp; Contact — Md. Arif Mia</title>
 <style>
   * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
-  body { background: #f8fafc; color: #0f172a; display: flex; flex-direction: column; min-height: 100vh; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
   nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
   .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
   .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
   .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
   .nav-links a:hover { color: #38bdf8; }
-  .container { flex: 1; max-width: 1050px; margin: 50px auto; padding: 0 6%; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 36px; align-items: start; }
-  .info-card, .form-card { background: #ffffff; padding: 32px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 8px 20px rgba(0,0,0,0.05); }
-  .badge { display: inline-block; background: #ecfdf5; color: #059669; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; margin-bottom: 14px; }
-  h1 { font-size: 30px; margin-bottom: 12px; color: #0f172a; }
-  p.desc { color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 24px; }
-  .detail-item { margin-bottom: 16px; font-size: 15px; color: #334155; }
-  .detail-item strong { color: #0f172a; display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; }
-  .social-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
-  .btn-linkedin { background: #0a66c2; color: #ffffff; text-align: center; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px; }
-  .btn-email { background: #0f172a; color: #ffffff; text-align: center; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px; }
-  label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; color: #334155; }
-  input, select, textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; margin-bottom: 16px; }
-  button.submit-btn { width: 100%; background: #2563eb; color: #ffffff; border: none; padding: 14px; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.3s; }
-  button.submit-btn:hover { background: #1d4ed8; }
-  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 40px; }
+  .container { max-width: 1050px; margin: 45px auto; padding: 0 6%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+  .card { background: #ffffff; padding: 32px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  .badge { display: inline-block; background: #dcfce7; color: #15803d; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 14px; }
+  h2 { font-size: 24px; margin-bottom: 12px; }
+  p.sub { color: #64748b; font-size: 14px; margin-bottom: 20px; }
+  .info-item { margin-bottom: 14px; font-size: 14px; }
+  .info-item strong { display: block; color: #0f172a; }
+  .quick-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+  .btn-wa { background: #16a34a; color: #ffffff; text-align: center; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+  .btn-em { background: #0f172a; color: #ffffff; text-align: center; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+  label { display: block; font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 5px; }
+  input, select, textarea { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 14px; font-size: 14px; }
+  .btn-submit { width: 100%; background: #2563eb; color: #ffffff; border: none; padding: 13px; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .btn-submit:hover { background: #1d4ed8; }
+  .success-msg { display: none; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; padding: 14px; border-radius: 10px; margin-top: 14px; font-size: 14px; font-weight: 600; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 45px; }
 </style>
 </head>
 <body>
@@ -34,78 +35,67 @@
     <div class="logo">ArifDev</div>
     <div class="nav-links">
       <a href="index.html">Home</a>
-      <a href="portfolio-filter.html">Portfolio</a>
-      <a href="cost-estimator.html">Cost Calculator</a>
-      <a href="currency-converter.html">USD–BDT Converter</a>
+      <a href="portfolio-filter.html">All Projects (20)</a>
+      <a href="pricing.html">Packages</a>
+      <a href="testimonials.html">Reviews</a>
     </div>
   </nav>
 
   <div class="container">
-    <div class="info-card">
+    <div class="card">
       <span class="badge">● Available for New Projects</span>
-      <h1>Let's Build Your Website</h1>
-      <p class="desc">Need a fast, mobile-responsive WordPress website, Elementor landing page, or WooCommerce online store? Send your project details and I'll reply within 2 hours.</p>
+      <h2>Let's Build Your Website</h2>
+      <p class="sub">Have a WordPress, Elementor, or WooCommerce project in mind? Reach out directly for a fast quote within 2 hours.</p>
 
-      <div class="detail-item">
-        <strong>Location</strong>
-        Savar, Dhaka, Bangladesh (Remote Worldwide)
-      </div>
-      <div class="detail-item">
-        <strong>Direct Email</strong>
-        mdarifmia20101990@gmail.com
-      </div>
-      <div class="detail-item">
-        <strong>Working Hours</strong>
-        Daily: 8:00 PM – 11:00 PM (GMT+6) &amp; Fridays Full Day
-      </div>
+      <div class="info-item"><strong>Location:</strong> Savar, Dhaka, Bangladesh (Remote Worldwide)</div>
+      <div class="info-item"><strong>Direct Email:</strong> mdarifmia20101990@gmail.com</div>
+      <div class="info-item"><strong>Working Hours:</strong> Daily: 8:00 PM – 11:00 PM (GMT+6) &amp; Fridays Full Day</div>
 
-      <div class="social-btns">
-        <a class="btn-linkedin" href="https://linkedin.com" target="_blank">Connect on LinkedIn</a>
-        <a class="btn-email" href="mailto:mdarifmia20101990@gmail.com">Send Direct Email</a>
-
+      <div class="quick-btns">
+        <a href="https://wa.me" target="_blank" class="btn-wa">Chat Directly on WhatsApp →</a>
+        <a href="mailto:mdarifmia20101990@gmail.com" class="btn-em">Send Direct Email →</a>
       </div>
     </div>
 
-    <div class="form-card">
-      <h2 style="margin-bottom: 18px; font-size: 22px;">Start a Project Inquiry</h2>
-      <form onsubmit="sendInquiry(event)">
-        <label>Your Name *</label>
-        <input type="text" id="clientName" placeholder="e.g., John Smith" required>
+    <div class="card">
+      <h2>Start a Project Inquiry</h2>
+      <label>Your Name</label>
+      <input type="text" id="cName" placeholder="e.g. Sarah Jenkins">
 
-        <label>Your Email *</label>
-        <input type="email" id="clientEmail" placeholder="e.g., john@company.com" required>
+      <label>Your Email</label>
+      <input type="email" id="cEmail" placeholder="sarah@company.com">
 
-        <label>Service Needed</label>
-        <select id="serviceType">
-          <option value="WordPress Landing Page ($80)">WordPress Landing Page ($80)</option>
-          <option value="Complete Business Website ($150)">Complete Business Website ($150)</option>
-          <option value="WooCommerce Online Store ($280)">WooCommerce Online Store ($280)</option>
-          <option value="Bug Fix / Speed Optimization ($30+)">Bug Fix / Speed Optimization ($30+)</option>
-        </select>
+      <label>Service Needed</label>
+      <select id="cService">
+        <option>Business Website (WordPress &amp; Elementor)</option>
+        <option>Full WooCommerce Online Store</option>
+        <option>Website Speed &amp; Bug Fixing</option>
+        <option>Website Redesign / Landing Page</option>
+      </select>
 
-        <label>Project Details *</label>
-        <textarea id="projectMsg" rows="4" placeholder="Briefly describe your website goals or pages needed..." required></textarea>
+      <label>Project Details &amp; Budget</label>
+      <textarea id="cMsg" rows="3" placeholder="Tell me about your pages, timeline, and goals..."></textarea>
 
-        <button type="submit" class="submit-btn">Send Project Inquiry →</button>
-      </form>
+      <button class="btn-submit" onclick="sendInquiry()">Submit Project Inquiry →</button>
+      <div class="success-msg" id="okBox">✓ Thank you! Your project summary has been copied. Click "Chat Directly on WhatsApp" or "Send Direct Email" on the left to send it instantly!</div>
     </div>
   </div>
 
   <footer>
-    &copy; 2026 Md. Arif Mia | WordPress &amp; WooCommerce Developer. All Rights Reserved.
+    &copy; 2026 Md. Arif Mia | WordPress, Elementor &amp; WooCommerce Developer. All Rights Reserved.
   </footer>
 
   <script>
-    function sendInquiry(e) {
-      e.preventDefault();
-      const name = document.getElementById('clientName').value;
-      const email = document.getElementById('clientEmail').value;
-      const service = document.getElementById('serviceType').value;
-      const msg = document.getElementById('projectMsg').value;
-      const subject = encodeURIComponent('New Website Inquiry: ' + service + ' from ' + name);
-      const body = encodeURIComponent('Client Name: ' + name + '\nClient Email: ' + email + '\nSelected Service: ' + service + '\n\nProject Details:\n' + msg);
-window.location.href = 'mailto:mdarifmia20101990' + '@gmail.com?subject=' + subject + '&body=' + body;
-
+    function sendInquiry() {
+      const name = document.getElementById('cName').value || 'Prospective Client';
+      const email = document.getElementById('cEmail').value || 'Not provided';
+      const srv = document.getElementById('cService').value;
+      const msg = document.getElementById('cMsg').value || 'Looking for a quote.';
+      const summary = `Hi Arif! Name: ${name} (${email}) | Service: ${srv} | Details: ${msg}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(summary);
+      }
+      document.getElementById('okBox').style.display = 'block';
     }
   </script>
 </body>
