@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WordPress Security &amp; SSL Audit — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .container { max-width: 1000px; margin: 45px auto; padding: 0 6%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+  .card { background: #ffffff; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  h2 { font-size: 22px; margin-bottom: 16px; }
+  label.title { display: block; font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 6px; }
+  input[type="text"] { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+  .chk { display: flex; align-items: center; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .chk input { width: 18px; height: 18px; margin-right: 10px; cursor: pointer; }
+  .score-box { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; padding: 26px; border-radius: 14px; text-align: center; margin-bottom: 18px; }
+  .score-box span { font-size: 13px; color: #94a3b8; display: block; }
+  .score-box strong { font-size: 42px; color: #38bdf8; display: block; margin: 6px 0; }
+  .status-pill { display: inline-block; background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+  .btn-cta { display: block; text-align: center; background: #2563eb; color: #ffffff; padding: 13px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 45px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">Portfolio</a>
+      <a href="pricing.html">Packages</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>Website Security Checklist</h2>
+      <label class="title">Client Website URL</label>
+      <input type="text" id="siteUrl" value="https://yourbusiness.com" oninput="calcSec()">
+
+      <label class="chk"><input type="checkbox" class="sec" value="25" checked onchange="calcSec()"> Active HTTPS / SSL Certificate</label>
+      <label class="chk"><input type="checkbox" class="sec" value="25" checked onchange="calcSec()"> Daily Automated Cloud Backups</label>
+      <label class="chk"><input type="checkbox" class="sec" value="25" onchange="calcSec()"> Web Application Firewall &amp; Malware Scan</label>
+      <label class="chk"><input type="checkbox" class="sec" value="25" onchange="calcSec()"> Updated WordPress Core, Theme &amp; Plugins</label>
+    </div>
+
+    <div class="card">
+      <h2>Security Health Score</h2>
+      <div class="score-box">
+        <span id="outSite">Audit for: https://yourbusiness.com</span>
+        <strong id="outScore">50 / 100</strong>
+        <div class="status-pill" id="outStatus">⚠ Moderate Protection — Upgrade Needed</div>
+      </div>
+      <a href="contact.html" class="btn-cta">Secure My WordPress Site Now →</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress Security &amp; Maintenance Specialist. All Rights Reserved.
+  </footer>
+
+  <script>
+    function calcSec() {
+      const url = document.getElementById('siteUrl').value || 'https://yourbusiness.com';
+      let score = 0;
+      document.querySelectorAll('.sec:checked').forEach(c => score += parseInt(c.value));
+      document.getElementById('outSite').innerText = 'Audit for: ' + url;
+      document.getElementById('outScore').innerText = score + ' / 100';
+      const pill = document.getElementById('outStatus');
+      if (score === 100) {
+        pill.innerText = '✓ Maximum Enterprise Protection';
+        pill.style.color = '#34d399';
+      } else if (score >= 50) {
+        pill.innerText = '⚠ Moderate Protection — Upgrade Needed';
+        pill.style.color = '#fbbf24';
+      } else {
+        pill.innerText = '✕ High Security Risk — Immediate Fix Needed';
+        pill.style.color = '#f87171';
+      }
+    }
+  </script>
+</body>
+</html>
