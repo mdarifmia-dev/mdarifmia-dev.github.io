@@ -47,7 +47,7 @@
     </div>
 
     <div class="filters">
-      <button class="active" onclick="filterProjects('all', this)">All Projects (18)</button>
+      <button class="active" onclick="filterProjects('all', this)">All Projects (19)</button>
       <button onclick="filterProjects('wordpress', this)">WordPress &amp; WooCommerce</button>
       <button onclick="filterProjects('tools', this)">Client Business Tools</button>
       <button onclick="filterProjects('seo', this)">Speed &amp; SEO Apps</button>
@@ -61,6 +61,15 @@
           <p>Full WooCommerce store with product variations, cart, checkout flow, flash sale banner, and WhatsApp chat.</p>
         </div>
         <a href="https://cool-fairy-f031c1.netlify.app" target="_blank">View Live Store Demo →</a>
+      </div>
+
+      <div class="item" data-cat="tools">
+        <div>
+          <span class="tag">Conversion &amp; Growth</span>
+          <h3>Website Conversion &amp; ROI Calculator</h3>
+          <p>Interactive business ROI estimator showing projected monthly revenue and order growth after website redesign.</p>
+        </div>
+        <a href="roi-calculator.html">Open ROI Calculator →</a>
       </div>
 
       <div class="item" data-cat="wordpress">
@@ -202,41 +211,3 @@
         <div>
           <span class="tag">Live REST API</span>
           <h3>USD ($) to BDT (৳) Converter</h3>
-          <p>Real-time currency converter fetching live international exchange rates via REST API.</p>
-        </div>
-        <a href="currency-converter.html">Open Currency Converter →</a>
-      </div>
-
-      <div class="item" data-cat="wordpress">
-        <div>
-          <span class="tag">Packages &amp; Pricing</span>
-          <h3>Transparent Service Packages &amp; FAQ</h3>
-           
-          <p>Clear WordPress &amp; WooCommerce packages ($80–$280) with interactive FAQ accordion.</p>
-        </div>
-        <a href="pricing.html">View Service Packages →</a>
-             </div>
-    </div>
-  </div>
-
-  <footer>
-    &copy; 2026 Md. Arif Mia | WordPress &amp; WooCommerce Developer. All Rights Reserved.
-  </footer>
-
-  <script>
-    function filterProjects(cat, btn) {
-      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.item').forEach(card => {
-        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-  </script>
-</body>
-</html>
-
-
