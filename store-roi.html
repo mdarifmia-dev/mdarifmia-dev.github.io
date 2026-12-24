@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WooCommerce Store Revenue &amp; Profit Calculator — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .container { max-width: 1000px; margin: 45px auto; padding: 0 6%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+  .card { background: #ffffff; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  h2 { font-size: 22px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 5px; }
+  input { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 16px; font-size: 15px; }
+  .rev-box { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; padding: 28px; border-radius: 14px; text-align: center; margin-bottom: 18px; }
+  .rev-box span { font-size: 13px; color: #94a3b8; display: block; }
+  .rev-box strong { font-size: 40px; color: #34d399; display: block; margin: 6px 0; }
+  .pill { display: inline-block; background: rgba(56, 189, 248, 0.2); color: #38bdf8; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+  .btn-cta { display: block; text-align: center; background: #2563eb; color: #ffffff; padding: 13px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 45px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">All Projects (24)</a>
+      <a href="pricing.html">Packages</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>Online Store Sales &amp; Margin Inputs</h2>
+      <label>Average Product Selling Price ($)</label>
+      <input type="number" id="sellPrice" value="65" oninput="calcStore()">
+
+      <label>Product &amp; Shipping Cost per Order ($)</label>
+      <input type="number" id="costPrice" value="25" oninput="calcStore()">
+
+      <label>Estimated Monthly Orders</label>
+      <input type="number" id="orderQty" value="120" oninput="calcStore()">
+    </div>
+
+    <div class="card">
+      <h2>Projected Monthly Store Profit</h2>
+      <div class="rev-box">
+        <span>Estimated Net Monthly Profit</span>
+        <strong id="netProfit">$4,800 / mo</strong>
+        <div class="pill" id="grossSales">Total Gross Revenue: $7,800 / mo</div>
+      </div>
+      <a href="contact.html" class="btn-cta">Launch My WooCommerce Store →</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WooCommerce &amp; E-Commerce Store Specialist. All Rights Reserved.
+  </footer>
+
+  <script>
+    function calcStore() {
+      const sell = parseFloat(document.getElementById('sellPrice').value) || 0;
+      const cost = parseFloat(document.getElementById('costPrice').value) || 0;
+      const qty = parseFloat(document.getElementById('orderQty').value) || 0;
+
+      const revenue = sell * qty;
+      const profit = (sell - cost) * qty;
+
+      document.getElementById('netProfit').innerText = '$' + profit.toLocaleString() + ' / mo';
+      document.getElementById('grossSales').innerText = 'Total Gross Revenue: $' + revenue.toLocaleString() + ' / mo';
+    }
+  </script>
+</body>
+</html>
