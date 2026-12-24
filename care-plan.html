@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WordPress Monthly Care &amp; Maintenance Plan Builder — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .container { max-width: 1000px; margin: 45px auto; padding: 0 6%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+  .card { background: #ffffff; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  h2 { font-size: 22px; margin-bottom: 16px; }
+  .opt-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 12px; cursor: pointer; }
+  .opt-row label { font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+  .opt-row span { font-weight: 700; color: #2563eb; font-size: 14px; }
+  .price-box { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; padding: 28px; border-radius: 14px; text-align: center; margin-bottom: 18px; }
+  .price-box span { font-size: 13px; color: #94a3b8; display: block; }
+  .price-box strong { font-size: 42px; color: #38bdf8; display: block; margin: 6px 0; }
+  .badge { display: inline-block; background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+  .btn-cta { display: block; text-align: center; background: #2563eb; color: #ffffff; padding: 13px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 45px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">All Projects (23)</a>
+      <a href="pricing.html">Packages</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>Select Monthly Care Features</h2>
+      <div class="opt-row">
+        <label><input type="checkbox" class="care-chk" value="25" checked onchange="calcCare()"> Weekly Plugin, Theme &amp; Core Updates</label>
+        <span>+$25/mo</span>
+      </div>
+      <div class="opt-row">
+        <label><input type="checkbox" class="care-chk" value="20" checked onchange="calcCare()"> Daily Cloud Backups &amp; Security Scan</label>
+        <span>+$20/mo</span>
+      </div>
+      <div class="opt-row">
+        <label><input type="checkbox" class="care-chk" value="30" onchange="calcCare()"> Monthly Speed &amp; Database Optimization</label>
+        <span>+$30/mo</span>
+      </div>
+      <div class="opt-row">
+        <label><input type="checkbox" class="care-chk" value="35" onchange="calcCare()"> Priority Content Edits &amp; Bug Fixes</label>
+        <span>+$35/mo</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Your Custom Monthly Care Plan</h2>
+      <div class="price-box">
+        <span>Estimated Monthly Investment</span>
+        <strong id="careTotal">$45 / mo</strong>
+        <div class="badge" id="careTier">★ Essential Protection Plan</div>
+      </div>
+      <a href="contact.html" class="btn-cta">Activate Monthly Website Care →</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress Maintenance, Security &amp; Support Specialist. All Rights Reserved.
+  </footer>
+
+  <script>
+    function calcCare() {
+      let total = 0;
+      document.querySelectorAll('.care-chk:checked').forEach(box => {
+        total += parseInt(box.value);
+      });
+      document.getElementById('careTotal').innerText = '$' + total + ' / mo';
+      const tier = document.getElementById('careTier');
+      if (total >= 80) {
+        tier.innerText = '★ VIP Full-Service Agency Care';
+      } else if (total >= 45) {
+        tier.innerText = '✓ Essential Protection & Backup Plan';
+      } else {
+        tier.innerText = 'Select at least 1 care feature';
+      }
+    }
+  </script>
+</body>
+</html>
