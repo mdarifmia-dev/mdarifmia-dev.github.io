@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Speed &amp; Image Compression Calculator — Md. Arif Mia</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+  body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+  nav { background: #0f172a; color: #ffffff; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 24px; font-weight: 800; color: #38bdf8; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+  .nav-links a:hover { color: #38bdf8; }
+  .container { max-width: 1000px; margin: 45px auto; padding: 0 6%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+  .card { background: #ffffff; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+  h2 { font-size: 22px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 5px; }
+  input, select { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 16px; font-size: 15px; }
+  .speed-box { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; padding: 26px; border-radius: 14px; text-align: center; margin-bottom: 18px; }
+  .speed-box span { font-size: 13px; color: #94a3b8; display: block; }
+  .speed-box strong { font-size: 38px; color: #38bdf8; display: block; margin: 6px 0; }
+  .pill { display: inline-block; background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+  .btn-cta { display: block; text-align: center; background: #2563eb; color: #ffffff; padding: 13px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px; font-size: 14px; margin-top: 45px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ArifDev</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio-filter.html">All Projects (22)</a>
+      <a href="pricing.html">Packages</a>
+      <a href="contact.html" style="color: #38bdf8;">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>Current Website Media &amp; Speed</h2>
+      <label>Total Heavy Images on Page</label>
+      <input type="number" id="imgCount" value="24" oninput="calcSpeed()">
+
+      <label>Current Total Page Size (MB)</label>
+      <input type="number" id="pageMb" value="6.5" step="0.5" oninput="calcSpeed()">
+
+      <label>Optimization Method</label>
+      <select id="optMode" onchange="calcSpeed()">
+        <option value="0.72">WebP Conversion + Lazy Load + Cache (72% Lighter)</option>
+        <option value="0.60">Standard Image Compression + Minify (60% Lighter)</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h2>Projected Speed Improvement</h2>
+      <div class="speed-box">
+        <span>New Optimized Page Size</span>
+        <strong id="newMb">1.82 MB</strong>
+        <div class="pill" id="loadGain">⚡ Loads 3.6x Faster (Est. 1.4s Load Time)</div>
+      </div>
+      <a href="contact.html" class="btn-cta">Speed Up My WordPress Site →</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Md. Arif Mia | WordPress Speed &amp; Core Web Vitals Specialist. All Rights Reserved.
+  </footer>
+
+  <script>
+    function calcSpeed() {
+      const imgs = parseFloat(document.getElementById('imgCount').value) || 0;
+      const mb = parseFloat(document.getElementById('pageMb').value) || 0;
+      const saveRatio = parseFloat(document.getElementById('optMode').value);
+
+      const finalMb = Math.max(0.2, mb * (1 - saveRatio));
+      const estSec = Math.max(0.8, (finalMb * 0.65) + (imgs * 0.01)).toFixed(1);
+      const mult = (mb / finalMb).toFixed(1);
+
+      document.getElementById('newMb').innerText = finalMb.toFixed(2) + ' MB';
+      document.getElementById('loadGain').innerText = `⚡ Loads ${mult}x Faster (Est. ${estSec}s Load Time)`;
+    }
+  </script>
+</body>
+</html>
