@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Launch & Go-Live QA Checklist — Md. Arif Mia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding: 24px 16px; }
+    .container { max-width: 820px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; border-radius: 18px; padding: 30px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+    .badge { display: inline-block; background: #38bdf8; color: #0f172a; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    p.sub { color: #cbd5e1; font-size: 15px; margin-bottom: 24px; }
+    .score-box { background: #0f172a; border: 1px solid #38bdf8; border-radius: 14px; padding: 20px; text-align: center; margin-bottom: 24px; }
+    .score-num { font-size: 40px; font-weight: 800; color: #38bdf8; }
+    .check-item { display: flex; align-items: center; gap: 14px; background: #0f172a; border: 1px solid #334155; padding: 14px 16px; border-radius: 12px; margin-bottom: 12px; cursor: pointer; }
+    .check-item input { width: 20px; height: 20px; accent-color: #38bdf8; cursor: pointer; }
+    .cta-box { text-align: center; margin-top: 26px; padding-top: 20px; border-top: 1px solid #334155; }
+    .btn { display: inline-block; background: #2563eb; color: #fff; padding: 12px 24px; border-radius: 10px; text-decoration: none; font-weight: 700; margin: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">🚀 Pre-Launch QA &amp; Go-Live Tool</span>
+    <h1>Website Launch &amp; Go-Live QA Checklist</h1>
+    <p class="sub">Verify every critical step before launching your WordPress or E-Commerce website to the public.</p>
+
+    <div class="score-box">
+      <div class="score-num" id="score">0%</div>
+      <div id="status" style="color:#cbd5e1;margin-top:6px;">Check completed launch steps below to verify readiness</div>
+    </div>
+
+    <label class="check-item"><input type="checkbox" class="chk" onchange="calcReady()"> <span><strong>Mobile &amp; Tablet Responsiveness:</strong> Tested across iPhone, Android, and desktop screens</span></label>
+    <label class="check-item"><input type="checkbox" class="chk" onchange="calcReady()"> <span><strong>Contact Forms &amp; Checkout Tested:</strong> Verified email notifications and test payments work smoothly</span></label>
+    <label class="check-item"><input type="checkbox" class="chk" onchange="calcReady()"> <span><strong>SSL &amp; Domain DNS Configured:</strong> HTTPS padlock active with zero mixed-content warnings</span></label>
+    <label class="check-item"><input type="checkbox" class="chk" onchange="calcReady()"> <span><strong>SEO Meta Titles, Sitemap &amp; Indexing:</strong> Search engine visibility enabled and XML sitemap submitted</span></label>
+    <label class="check-item"><input type="checkbox" class="chk" onchange="calcReady()"> <span><strong>Speed &amp; Image Compression:</strong> WebP images, caching, and Core Web Vitals optimized (90+)</span></label>
+    <label class="check-item"><input type="checkbox" class="chk" onchange="calcReady()"> <span><strong>Automated Backup &amp; Security Firewall:</strong> Daily cloud backup and login protection activated</span></label>
+
+    <div class="cta-box">
+      <p style="margin-bottom:12px;color:#cbd5e1;">Want a senior developer to audit and launch your website stress-free?</p>
+      <a href="https://wa.me" target="_blank" class="btn" style="background:#16a34a;">Hire Arif on WhatsApp →</a>
+      <a href="https://github.io" target="_blank" class="btn">Back to Portfolio</a>
+    </div>
+  </div>
+
+  <script>
+    function calcReady() {
+      const boxes = document.querySelectorAll('.chk');
+      let checked = 0;
+      boxes.forEach(b => { if (b.checked) checked++; });
+      const pct = Math.round((checked / boxes.length) * 100);
+      document.getElementById('score').innerText = pct + '%';
+      const st = document.getElementById('status');
+      if (pct === 100) st.innerText = '🎉 100% Launch Ready! Your website is cleared for public go-live.';
+      else if (pct >= 50) st.innerText = '⚠️ Almost Ready — Complete the remaining QA checks before going live.';
+      else st.innerText = '🔧 Pre-Launch Stage — Complete the checklist items above to avoid launch bugs.';
+    }
+  </script>
+</body>
+</html>
