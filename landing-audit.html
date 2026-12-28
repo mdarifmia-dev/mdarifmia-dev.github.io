@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landing Page Conversion Rate & UX Grader — Md. Arif Mia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding: 24px 16px; }
+    .container { max-width: 820px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; border-radius: 18px; padding: 30px; }
+    .badge { display: inline-block; background: #f97316; color: #fff; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
+    h1 { font-size: 26px; margin-bottom: 8px; }
+    .score-box { background: #0f172a; border: 1px solid #f97316; border-radius: 14px; padding: 20px; text-align: center; margin: 18px 0; }
+    .score-num { font-size: 40px; font-weight: 800; color: #fb923c; }
+    .chk-item { display: flex; align-items: center; gap: 12px; background: #0f172a; border: 1px solid #334155; padding: 13px 15px; border-radius: 12px; margin-bottom: 10px; cursor: pointer; font-size: 14px; }
+    .chk-item input { width: 19px; height: 19px; accent-color: #f97316; }
+    .btn { display: inline-block; background: #16a34a; color: #fff; padding: 11px 22px; border-radius: 10px; text-decoration: none; font-weight: 700; margin: 14px 6px 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">📈 CRO &amp; Sales Funnel Tool</span>
+    <h1>Landing Page Conversion Rate &amp; UX Grader</h1>
+    <p style="color:#cbd5e1;font-size:14px;">Check the high-converting elements present on your sales page to score its buyer conversion readiness.</p>
+
+    <div class="score-box">
+      <div class="score-num" id="croScore">0 / 100</div>
+      <div id="croMsg" style="color:#cbd5e1;margin-top:6px;">Select active conversion elements below</div>
+    </div>
+
+    <label class="chk-item"><input type="checkbox" class="cbox" onchange="gradePage()"> <span><strong>Clear Value Proposition Headline:</strong> Explains benefit within 3 seconds</span></label>
+    <label class="chk-item"><input type="checkbox" class="cbox" onchange="gradePage()"> <span><strong>Above-the-Fold Primary CTA Button:</strong> High-contrast action button visible without scrolling</span></label>
+    <label class="chk-item"><input type="checkbox" class="cbox" onchange="gradePage()"> <span><strong>5-Star Social Proof &amp; Client Reviews:</strong> Verified testimonials and trust badges displayed</span></label>
+    <label class="chk-item"><input type="checkbox" class="cbox" onchange="gradePage()"> <span><strong>Fast Mobile Load Time (&lt; 2.5s):</strong> Thumb-friendly buttons and responsive mobile layout</span></label>
+    <label class="chk-item"><input type="checkbox" class="cbox" onchange="gradePage()"> <span><strong>Frictionless Lead / WhatsApp Capture:</strong> Simple 1-step inquiry or instant chat option</span></label>
+
+    <div style="text-align:center;">
+      <a href="https://wa.me/8801604712879" target="_blank" class="btn">Build High-Converting Page →</a>
+      <a href="https://mdarifmia-dev.github.io" target="_blank" class="btn" style="background:#2563eb;">Back to Portfolio</a>
+    </div>
+  </div>
+  <script>
+    function gradePage() {
+      const all = document.querySelectorAll('.cbox');
+      let c = 0;
+      all.forEach(x => { if (x.checked) c++; });
+      const s = c * 20;
+      document.getElementById('croScore').innerText = s + ' / 100';
+      document.getElementById('croMsg').innerText = s === 100 ? '🔥 Elite Sales Funnel! Ready for high-ROI paid traffic.' : '💡 Add the unchecked conversion triggers to boost sales.';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Business Direct Link Generator — Md. Arif Mia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding: 24px 16px; }
+    .container { max-width: 760px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; border-radius: 18px; padding: 30px; }
+    .badge { display: inline-block; background: #22c55e; color: #052e16; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
+    h1 { font-size: 26px; margin-bottom: 10px; }
+    input, textarea { width: 100%; background: #0f172a; border: 1px solid #334155; color: #fff; padding: 12px; border-radius: 10px; margin: 8px 0 14px; font-size: 14px; }
+    .out-box { background: #0f172a; border: 1px solid #22c55e; padding: 14px; border-radius: 10px; color: #86efac; font-size: 14px; word-break: break-all; margin-top: 10px; }
+    .btn { display: inline-block; background: #16a34a; color: #fff; padding: 11px 22px; border-radius: 10px; text-decoration: none; font-weight: 700; margin: 14px 6px 0; font-size: 14px; }
+  </style>
+</head>
+<body onload="makeWa()">
+  <div class="container">
+    <span class="badge">💬 E-Commerce Lead Tool</span>
+    <h1>WhatsApp Business Direct Chat Link Generator</h1>
+    <p style="color:#cbd5e1;font-size:14px;margin-bottom:16px;">Create instant 1-click WhatsApp order links with pre-filled customer messages for your website.</p>
+
+    <label style="font-size:14px;font-weight:700;">Phone Number (with Country Code, no +)</label>
+    <input type="text" id="waNum" value="8801604712879" oninput="makeWa()" />
+
+    <label style="font-size:14px;font-weight:700;">Pre-Filled Customer Message</label>
+    <textarea id="waText" rows="3" oninput="makeWa()">Hi! I visited your website and would like to place an order.</textarea>
+
+    <div class="out-box" id="waLink">https://wa.me</div>
+
+    <div style="text-align:center;">
+      <a id="testBtn" href="https://wa.me" target="_blank" class="btn">Test Live Link →</a>
+      <a href="https://mdarifmia-dev.github.io" target="_blank" class="btn" style="background:#2563eb;">Back to Portfolio</a>
+    </div>
+  </div>
+  <script>
+    function makeWa() {
+      const n = document.getElementById('waNum').value.replace(/[^0-9]/g, '');
+      const t = encodeURIComponent(document.getElementById('waText').value);
+      const url = 'https://wa.me/' + n + '?text=' + t;
+      document.getElementById('waLink').innerText = url;
+      document.getElementById('testBtn').href = url;
+    }
+  </script>
+</body>
+</html>

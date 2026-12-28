@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instant Business QR Code Generator — Md. Arif Mia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding: 24px 16px; }
+    .container { max-width: 760px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; border-radius: 18px; padding: 30px; text-align: center; }
+    .badge { display: inline-block; background: #a855f7; color: #fff; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
+    h1 { font-size: 26px; margin-bottom: 10px; }
+    input { width: 100%; background: #0f172a; border: 1px solid #334155; color: #fff; padding: 12px; border-radius: 10px; margin: 12px 0 20px; font-size: 14px; }
+    .qr-box { background: #fff; padding: 18px; border-radius: 16px; display: inline-block; margin-bottom: 18px; }
+    .btn { display: inline-block; background: #16a34a; color: #fff; padding: 11px 22px; border-radius: 10px; text-decoration: none; font-weight: 700; margin: 8px 6px 0; font-size: 14px; }
+  </style>
+</head>
+<body onload="makeQr()">
+  <div class="container">
+    <span class="badge">📱 Marketing &amp; Print Utility</span>
+    <h1>Instant Business Website QR Code Generator</h1>
+    <p style="color:#cbd5e1;font-size:14px;">Enter any website URL below to generate a scannable QR code for business cards, flyers, and menus.</p>
+
+    <input type="text" id="qrUrl" value="https://mdarifmia-dev.github.io" oninput="makeQr()" placeholder="Enter Website URL" />
+
+    <div>
+      <div class="qr-box">
+        <img id="qrImg" src="" alt="QR Code" width="200" height="200" />
+      </div>
+    </div>
+
+    <div>
+      <a href="https://wa.me/8801604712879" target="_blank" class="btn">Hire Arif on WhatsApp →</a>
+      <a href="https://mdarifmia-dev.github.io" target="_blank" class="btn" style="background:#2563eb;">Back to Portfolio</a>
+    </div>
+  </div>
+  <script>
+    function makeQr() {
+      const u = encodeURIComponent(document.getElementById('qrUrl').value || 'https://mdarifmia-dev.github.io');
+      document.getElementById('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + u;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Search & SEO Meta Preview Tool — Md. Arif Mia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding: 24px 16px; }
+    .container { max-width: 820px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; border-radius: 18px; padding: 30px; }
+    .badge { display: inline-block; background: #10b981; color: #064e3b; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
+    h1 { font-size: 26px; margin-bottom: 8px; }
+    input, textarea { width: 100%; background: #0f172a; border: 1px solid #334155; color: #fff; padding: 11px 14px; border-radius: 10px; margin: 8px 0 14px; font-size: 14px; }
+    .google-box { background: #ffffff; color: #202124; padding: 22px; border-radius: 14px; margin-top: 10px; }
+    .g-url { font-size: 13px; color: #202124; margin-bottom: 4px; }
+    .g-title { font-size: 20px; color: #1a0dab; font-weight: 600; margin-bottom: 6px; }
+    .g-desc { font-size: 14px; color: #4d5156; line-height: 1.5; }
+    .btn { display: inline-block; background: #16a34a; color: #fff; padding: 11px 22px; border-radius: 10px; text-decoration: none; font-weight: 700; margin: 18px 6px 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">🔍 Technical SEO Tool</span>
+    <h1>Google Search &amp; SEO Meta Tag Previewer</h1>
+    <input type="text" id="mTitle" value="Best WordPress & WooCommerce Developer | ArifDev Web Studio" oninput="updSeo()" placeholder="SEO Page Title (Max 60 chars)" />
+    <input type="text" id="mUrl" value="https://cool-fairy-f031c1.netlify.app" oninput="updSeo()" placeholder="Website URL" />
+    <textarea id="mDesc" rows="3" oninput="updSeo()">Launch a fast, mobile-responsive WordPress website or WooCommerce online store with 90+ PageSpeed and clean UI design.</textarea>
+
+    <div class="google-box">
+      <div class="g-url" id="pUrl">https://cool-fairy-f031c1.netlify.app</div>
+      <div class="g-title" id="pTitle">Best WordPress &amp; WooCommerce Developer | ArifDev Web Studio</div>
+      <div class="g-desc" id="pDesc">Launch a fast, mobile-responsive WordPress website or WooCommerce online store with 90+ PageSpeed and clean UI design.</div>
+    </div>
+
+    <div style="text-align:center;">
+      <a href="https://wa.me/8801604712879" target="_blank" class="btn">Order SEO Setup on WhatsApp →</a>
+      <a href="https://mdarifmia-dev.github.io" target="_blank" class="btn" style="background:#2563eb;">Back to Portfolio</a>
+    </div>
+  </div>
+  <script>
+    function updSeo() {
+      document.getElementById('pTitle').innerText = document.getElementById('mTitle').value;
+      document.getElementById('pUrl').innerText = document.getElementById('mUrl').value;
+      document.getElementById('pDesc').innerText = document.getElementById('mDesc').value;
+    }
+  </script>
+</body>
+</html>
