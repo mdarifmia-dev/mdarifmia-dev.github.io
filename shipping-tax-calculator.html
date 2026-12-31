@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Shipping & Tax Calculator — Md. Arif Mia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding: 24px 16px; }
+    .container { max-width: 780px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; border-radius: 18px; padding: 30px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+    .badge { display: inline-block; background: #06b6d4; color: #083344; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
+    h1 { font-size: 26px; margin-bottom: 8px; }
+    p.sub { color: #cbd5e1; font-size: 14px; margin-bottom: 20px; }
+    label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #e2e8f0; }
+    input, select { width: 100%; background: #0f172a; border: 1px solid #334155; color: #fff; padding: 12px; border-radius: 10px; margin-bottom: 15px; font-size: 14px; }
+    .res-box { background: linear-gradient(135deg, #164e63 0%, #0f172a 100%); border: 1px solid #06b6d4; border-radius: 14px; padding: 20px; text-align: center; margin-top: 10px; }
+    .total { font-size: 38px; font-weight: 800; color: #22d3ee; margin: 6px 0; }
+    .btn { display: inline-block; background: #16a34a; color: #fff; padding: 11px 22px; border-radius: 10px; text-decoration: none; font-weight: 700; margin: 14px 6px 0; font-size: 14px; }
+  </style>
+</head>
+<body onload="calcOrder()">
+  <div class="container">
+    <span class="badge">📦 WooCommerce Store Utility</span>
+    <h1>E-Commerce Shipping &amp; Tax Calculator</h1>
+    <p class="sub">Calculate instant customer checkout totals including zone-based shipping rates and VAT/sales tax.</p>
+
+    <label>Product Subtotal ($ USD)</label>
+    <input type="number" id="subPrice" value="120" oninput="calcOrder()" />
+
+    <label>Delivery Shipping Zone</label>
+    <select id="shipZone" onchange="calcOrder()">
+      <option value="5">Local Standard Delivery ($5.00)</option>
+      <option value="12">National Express Shipping ($12.00)</option>
+      <option value="25">International Air Courier ($25.00)</option>
+      <option value="0">Free Promotional Shipping ($0.00)</option>
+    </select>
+
+    <label>Sales Tax / VAT Rate (%)</label>
+    <input type="number" id="taxRate" value="7.5" step="0.5" oninput="calcOrder()" />
+
+    <div class="res-box">
+      <div style="font-size:13px;color:#cbd5e1;" id="breakDown">Subtotal: $120.00 | Shipping: $5.00 | Tax: $9.00</div>
+      <div class="total" id="grandTotal">$134.00</div>
+      <div style="font-size:13px;color:#67e8f9;font-weight:700;">Final Customer Checkout Amount</div>
+      <a href="https://wa.me/8801604712879" target="_blank" class="btn">Build WooCommerce Store →</a>
+      <a href="https://mdarifmia-dev.github.io" target="_blank" class="btn" style="background:#2563eb;">Back to Portfolio</a>
+    </div>
+  </div>
+  <script>
+    function calcOrder() {
+      const sub = parseFloat(document.getElementById('subPrice').value) || 0;
+      const ship = parseFloat(document.getElementById('shipZone').value) || 0;
+      const rate = parseFloat(document.getElementById('taxRate').value) || 0;
+      const tax = (sub * rate) / 100;
+      const total = sub + ship + tax;
+      document.getElementById('breakDown').innerText = 'Subtotal: $' + sub.toFixed(2) + ' | Shipping: $' + ship.toFixed(2) + ' | Tax: $' + tax.toFixed(2);
+      document.getElementById('grandTotal').innerText = '$' + total.toFixed(2);
+    }
+  </script>
+</body>
+</html>
