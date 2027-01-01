@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instant Website Cost & Quote Estimator — Md. Arif Mia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #090d16; color: #f8fafc; padding: 24px 16px; }
+    .container { max-width: 780px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 18px; padding: 30px; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+    .badge { display: inline-block; background: #3b82f6; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
+    h1 { font-size: 26px; margin-bottom: 8px; }
+    p.sub { color: #9ca3af; font-size: 14px; margin-bottom: 20px; }
+    label.title { display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #e5e7eb; }
+    select { width: 100%; background: #090d16; border: 1px solid #374151; color: #fff; padding: 12px; border-radius: 10px; margin-bottom: 16px; font-size: 14px; }
+    .chk { display: flex; align-items: center; gap: 10px; background: #090d16; border: 1px solid #1f2937; padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; cursor: pointer; font-size: 14px; }
+    .chk input { width: 18px; height: 18px; accent-color: #3b82f6; }
+    .res-box { background: linear-gradient(135deg, #1e3a8a 0%, #090d16 100%); border: 1px solid #3b82f6; border-radius: 14px; padding: 22px; text-align: center; margin-top: 16px; }
+    .quote { font-size: 40px; font-weight: 800; color: #60a5fa; margin: 6px 0; }
+    .btn { display: inline-block; background: #16a34a; color: #fff; padding: 11px 22px; border-radius: 10px; text-decoration: none; font-weight: 700; margin: 14px 6px 0; font-size: 14px; }
+  </style>
+</head>
+<body onload="calcQuote()">
+  <div class="container">
+    <span class="badge">🧾 Client Proposal &amp; Cost Tool</span>
+    <h1>Instant Website Cost &amp; Delivery Estimator</h1>
+    <p class="sub">Select your website type and features below to get an instant project quote and delivery timeline.</p>
+
+    <label class="title">1. Base Website Package</label>
+    <select id="basePkg" onchange="calcQuote()">
+      <option value="80|2–3 Days">High-Converting Landing Page ($80 • 2–3 Days)</option>
+      <option value="150|4–5 Days" selected>5-Page Business Website ($150 • 4–5 Days)</option>
+      <option value="250|5–7 Days">Full WooCommerce Online Store ($250 • 5–7 Days)</option>
+    </select>
+
+    <label class="title">2. Optional Pro Add-Ons</label>
+    <label class="chk"><input type="checkbox" id="optSpeed" value="30" onchange="calcQuote()" checked /> 90+ Google PageSpeed &amp; Core Web Vitals Boost (+$30)</label>
+    <label class="chk"><input type="checkbox" id="optSeo" value="25" onchange="calcQuote()" /> On-Page SEO &amp; Google Search Console Setup (+$25)</label>
+    <label class="chk"><input type="checkbox" id="optChat" value="15" onchange="calcQuote()" checked /> Direct WhatsApp Order &amp; Live Chat Integration (+$15)</label>
+
+    <div class="res-box">
+      <div style="font-size:13px;color:#dbeafe;" id="timeLine">Estimated Delivery: 4–5 Days • Mobile-Responsive Included</div>
+      <div class="quote" id="estTotal">$195</div>
+      <div style="font-size:13px;color:#93c5fd;font-weight:700;">All-Inclusive Custom Project Estimate</div>
+      <a href="https://wa.me/8801604712879" target="_blank" class="btn">Lock This Quote on WhatsApp →</a>
+      <a href="https://mdarifmia-dev.github.io" target="_blank" class="btn" style="background:#2563eb;">Back to Portfolio</a>
+    </div>
+  </div>
+  <script>
+    function calcQuote() {
+      const parts = document.getElementById('basePkg').value.split('|');
+      let total = parseFloat(parts[0]) || 0;
+      const days = parts[1];
+      if (document.getElementById('optSpeed').checked) total += 30;
+      if (document.getElementById('optSeo').checked) total += 25;
+      if (document.getElementById('optChat').checked) total += 15;
+      document.getElementById('timeLine').innerText = 'Estimated Delivery: ' + days + ' • Mobile-Responsive Included';
+      document.getElementById('estTotal').innerText = '$' + total;
+    }
+  </script>
+</body>
+</html>
