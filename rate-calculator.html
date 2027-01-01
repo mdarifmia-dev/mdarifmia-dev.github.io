@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Rate & Income Goal Calculator — Md. Arif Mia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding: 24px 16px; }
+    .container { max-width: 780px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; border-radius: 18px; padding: 30px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+    .badge { display: inline-block; background: #a855f7; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
+    h1 { font-size: 26px; margin-bottom: 8px; }
+    p.sub { color: #cbd5e1; font-size: 14px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #e2e8f0; }
+    input { width: 100%; background: #0f172a; border: 1px solid #334155; color: #fff; padding: 12px; border-radius: 10px; margin-bottom: 12px; font-size: 14px; }
+    .res-box { background: linear-gradient(135deg, #3b0764 0%, #0f172a 100%); border: 1px solid #a855f7; border-radius: 14px; padding: 22px; text-align: center; margin-top: 10px; }
+    .rate { font-size: 38px; font-weight: 800; color: #d8b4fe; margin: 6px 0; }
+    .btn { display: inline-block; background: #16a34a; color: #fff; padding: 11px 22px; border-radius: 10px; text-decoration: none; font-weight: 700; margin: 14px 6px 0; font-size: 14px; }
+  </style>
+</head>
+<body onload="calcRate()">
+  <div class="container">
+    <span class="badge">💼 Business &amp; Freelance Tool</span>
+    <h1>Freelance Hourly &amp; Project Rate Calculator</h1>
+    <p class="sub">Calculate your ideal hourly rate and 5-page website project quote based on your monthly income goal.</p>
+
+    <div class="grid">
+      <div>
+        <label>Monthly Income Goal ($ USD)</label>
+        <input type="number" id="goalInc" value="2500" oninput="calcRate()" />
+      </div>
+      <div>
+        <label>Monthly Software &amp; Expenses ($)</label>
+        <input type="number" id="expCost" value="200" oninput="calcRate()" />
+      </div>
+      <div>
+        <label>Billable Hours per Week</label>
+        <input type="number" id="weekHrs" value="25" oninput="calcRate()" />
+      </div>
+      <div>
+        <label>Avg. Hours per Website Project</label>
+        <input type="number" id="projHrs" value="10" oninput="calcRate()" />
+      </div>
+    </div>
+
+    <div class="res-box">
+      <div style="font-size:13px;color:#e2e8f0;" id="quoteLine">Recommended Website Project Quote: $270.00</div>
+      <div class="rate" id="hourlyRate">$27.00 / hr</div>
+      <div style="font-size:13px;color:#e9d5ff;font-weight:700;">Recommended Minimum Hourly Rate</div>
+      <a href="https://wa.me/8801604712879" target="_blank" class="btn">Hire Md. Arif Mia →</a>
+      <a href="https://mdarifmia-dev.github.io" target="_blank" class="btn" style="background:#2563eb;">Back to Portfolio</a>
+    </div>
+  </div>
+  <script>
+    function calcRate() {
+      const goal = parseFloat(document.getElementById('goalInc').value) || 0;
+      const exp = parseFloat(document.getElementById('expCost').value) || 0;
+      const hrs = parseFloat(document.getElementById('weekHrs').value) || 1;
+      const pHrs = parseFloat(document.getElementById('projHrs').value) || 0;
+      const monthlyHrs = hrs * 4;
+      const hrRate = monthlyHrs > 0 ? (goal + exp) / monthlyHrs : 0;
+      const projQuote = hrRate * pHrs;
+      document.getElementById('quoteLine').innerText = 'Recommended Website Project Quote: $' + projQuote.toFixed(2);
+      document.getElementById('hourlyRate').innerText = '$' + hrRate.toFixed(2) + ' / hr';
+    }
+  </script>
+</body>
+</html>

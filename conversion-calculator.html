@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Conversion & Revenue Growth Calculator — Md. Arif Mia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0b1120; color: #f8fafc; padding: 24px 16px; }
+    .container { max-width: 780px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; border-radius: 18px; padding: 30px; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+    .badge { display: inline-block; background: #f59e0b; color: #1c1917; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
+    h1 { font-size: 26px; margin-bottom: 8px; }
+    p.sub { color: #cbd5e1; font-size: 14px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #e2e8f0; }
+    input { width: 100%; background: #0f172a; border: 1px solid #334155; color: #fff; padding: 12px; border-radius: 10px; margin-bottom: 12px; font-size: 14px; }
+    .res-box { background: linear-gradient(135deg, #451a03 0%, #0f172a 100%); border: 1px solid #f59e0b; border-radius: 14px; padding: 22px; text-align: center; margin-top: 10px; }
+    .rev { font-size: 38px; font-weight: 800; color: #fbbf24; margin: 6px 0; }
+    .btn { display: inline-block; background: #16a34a; color: #fff; padding: 11px 22px; border-radius: 10px; text-decoration: none; font-weight: 700; margin: 14px 6px 0; font-size: 14px; }
+  </style>
+</head>
+<body onload="calcGrowth()">
+  <div class="container">
+    <span class="badge">📈 Conversion &amp; Sales Growth</span>
+    <h1>Website Conversion &amp; Revenue Growth Calculator</h1>
+    <p class="sub">See how much extra monthly &amp; annual revenue a fast, high-converting WordPress redesign unlocks.</p>
+
+    <div class="grid">
+      <div>
+        <label>Monthly Website Visitors</label>
+        <input type="number" id="visitors" value="5000" oninput="calcGrowth()" />
+      </div>
+      <div>
+        <label>Average Order / Client Value ($)</label>
+        <input type="number" id="aov" value="85" oninput="calcGrowth()" />
+      </div>
+      <div>
+        <label>Current Conversion Rate (%)</label>
+        <input type="number" id="currCr" value="1.2" step="0.1" oninput="calcGrowth()" />
+      </div>
+      <div>
+        <label>New Redesigned Conversion Rate (%)</label>
+        <input type="number" id="newCr" value="2.8" step="0.1" oninput="calcGrowth()" />
+      </div>
+    </div>
+
+    <div class="res-box">
+      <div style="font-size:13px;color:#fde68a;" id="annualLine">Extra Annual Revenue Growth: +$81,600 / year</div>
+      <div class="rev" id="monthlyGain">+$6,800 / mo</div>
+      <div style="font-size:13px;color:#fcd34d;font-weight:700;">Extra Monthly Sales From Better UX &amp; Speed</div>
+      <a href="https://wa.me/8801604712879" target="_blank" class="btn">Upgrade My Website Now →</a>
+      <a href="https://mdarifmia-dev.github.io" target="_blank" class="btn" style="background:#2563eb;">Back to Portfolio</a>
+    </div>
+  </div>
+  <script>
+    function calcGrowth() {
+      const vis = parseFloat(document.getElementById('visitors').value) || 0;
+      const val = parseFloat(document.getElementById('aov').value) || 0;
+      const c1 = (parseFloat(document.getElementById('currCr').value) || 0) / 100;
+      const c2 = (parseFloat(document.getElementById('newCr').value) || 0) / 100;
+      const oldRev = vis * c1 * val;
+      const newRev = vis * c2 * val;
+      const diff = newRev - oldRev;
+      document.getElementById('annualLine').innerText = 'Extra Annual Revenue Growth: ' + (diff >= 0 ? '+$' : '-$') + Math.abs(diff * 12).toLocaleString() + ' / year';
+      document.getElementById('monthlyGain').innerText = (diff >= 0 ? '+$' : '-$') + Math.abs(diff).toLocaleString() + ' / mo';
+    }
+  </script>
+</body>
+</html>
