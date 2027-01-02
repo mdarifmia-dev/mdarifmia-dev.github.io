@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Marketing UTM Campaign Link Builder — Md. Arif Mia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #090d16; color: #f8fafc; padding: 24px 16px; }
+    .container { max-width: 780px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 18px; padding: 30px; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+    .badge { display: inline-block; background: #ec4899; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
+    h1 { font-size: 26px; margin-bottom: 8px; }
+    p.sub { color: #9ca3af; font-size: 14px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #d1d5db; }
+    input, select { width: 100%; background: #090d16; border: 1px solid #374151; color: #fff; padding: 12px; border-radius: 10px; margin-bottom: 12px; font-size: 14px; }
+    .res-box { background: linear-gradient(135deg, #500724 0%, #090d16 100%); border: 1px solid #ec4899; border-radius: 14px; padding: 20px; margin-top: 10px; }
+    .url-out { background: #090d16; border: 1px dashed #f472b6; padding: 12px; border-radius: 8px; font-size: 13px; color: #fbcfe8; word-break: break-all; margin: 10px 0 14px; }
+    .btn { display: inline-block; background: #db2777; color: #fff; padding: 11px 20px; border-radius: 10px; text-decoration: none; font-weight: 700; border: none; cursor: pointer; font-size: 14px; margin-right: 8px; margin-top: 6px; }
+  </style>
+</head>
+<body onload="buildUtm()">
+  <div class="container">
+    <span class="badge">📣 Digital Marketing &amp; Analytics Tool</span>
+    <h1>UTM Campaign Link &amp; Traffic Tracker Builder</h1>
+    <p class="sub">Generate trackable campaign URLs for Facebook Ads, LinkedIn posts, and Email marketing in one click.</p>
+
+    <label>Website Landing Page URL</label>
+    <input type="text" id="baseUrl" value="https://mdarifmia-dev.github.io/" oninput="buildUtm()" />
+
+    <div class="grid">
+      <div>
+        <label>Traffic Source (utm_source)</label>
+        <select id="utmSource" onchange="buildUtm()">
+          <option value="facebook">facebook</option>
+          <option value="linkedin" selected>linkedin</option>
+          <option value="google">google</option>
+          <option value="whatsapp">whatsapp</option>
+        </select>
+      </div>
+      <div>
+        <label>Marketing Medium (utm_medium)</label>
+        <select id="utmMedium" onchange="buildUtm()">
+          <option value="social" selected>social</option>
+          <option value="cpc">cpc (Paid Ads)</option>
+          <option value="email">email</option>
+          <option value="outreach">outreach</option>
+        </select>
+      </div>
+      <div>
+        <label>Campaign Name (utm_campaign)</label>
+        <input type="text" id="utmCamp" value="wordpress_offer_2027" oninput="buildUtm()" />
+      </div>
+    </div>
+
+    <div class="res-box">
+      <div style="font-size:13px;color:#fbcfe8;font-weight:700;">Generated Trackable Marketing URL:</div>
+      <div class="url-out" id="finalUrl">https://mdarifmia-dev.github.io/?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=wordpress_offer_2027</div>
+      <button class="btn" onclick="copyUrl()">Copy Campaign Link</button>
+      <a href="https://wa.me/8801604712879" target="_blank" class="btn" style="background:#16a34a;">Hire Digital &amp; Web Expert →</a>
+      <a href="https://mdarifmia-dev.github.io" target="_blank" class="btn" style="background:#2563eb;">Back to Portfolio</a>
+    </div>
+  </div>
+  <script>
+    function buildUtm() {
+      let url = document.getElementById('baseUrl').value.trim() || 'https://mdarifmia-dev.github.io/';
+      const src = encodeURIComponent(document.getElementById('utmSource').value.trim());
+      const med = encodeURIComponent(document.getElementById('utmMedium').value.trim());
+      const cmp = encodeURIComponent(document.getElementById('utmCamp').value.trim());
+      const sep = url.includes('?') ? '&' : '?';
+      document.getElementById('finalUrl').innerText = url + sep + 'utm_source=' + src + '&utm_medium=' + med + '&utm_campaign=' + cmp;
+    }
+    function copyUrl() {
+      navigator.clipboard.writeText(document.getElementById('finalUrl').innerText);
+      alert('Trackable UTM Campaign Link Copied!');
+    }
+  </script>
+</body>
+</html>
