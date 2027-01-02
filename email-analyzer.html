@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Marketing Subject Line & Open Rate Analyzer — Md. Arif Mia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #090d16; color: #f8fafc; padding: 24px 16px; }
+    .container { max-width: 780px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 18px; padding: 30px; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+    .badge { display: inline-block; background: #8b5cf6; color: #ffffff; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
+    h1 { font-size: 26px; margin-bottom: 8px; }
+    p.sub { color: #9ca3af; font-size: 14px; margin-bottom: 20px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #d1d5db; }
+    input { width: 100%; background: #090d16; border: 1px solid #374151; color: #fff; padding: 12px; border-radius: 10px; margin-bottom: 14px; font-size: 14px; }
+    .res-box { background: linear-gradient(135deg, #2e1065 0%, #090d16 100%); border: 1px solid #8b5cf6; border-radius: 14px; padding: 22px; text-align: center; margin-top: 10px; }
+    .score { font-size: 38px; font-weight: 800; color: #c4b5fd; margin: 6px 0; }
+    .btn { display: inline-block; background: #16a34a; color: #fff; padding: 11px 22px; border-radius: 10px; text-decoration: none; font-weight: 700; margin: 14px 6px 0; font-size: 14px; }
+  </style>
+</head>
+<body onload="checkEmail()">
+  <div class="container">
+    <span class="badge">✉️ Email Marketing Optimizer</span>
+    <h1>Email Subject Line &amp; Campaign Open Estimator</h1>
+    <p class="sub">Test your email subject line length, mobile readability, and projected subscriber opens.</p>
+
+    <label>Email Campaign Subject Line</label>
+    <input type="text" id="subjText" value="Boost Your Website Speed & Sales by 40% This Week" oninput="checkEmail()" />
+
+    <label>Total Email Subscriber List Size</label>
+    <input type="number" id="listSize" value="2500" oninput="checkEmail()" />
+
+    <div class="res-box">
+      <div style="font-size:13px;color:#ede9fe;" id="charLine">Subject Length: 50 chars (Optimal Mobile Display) | Est. Opens: 700</div>
+      <div class="score" id="scoreOut">92 / 100 Score</div>
+      <div style="font-size:13px;color:#ddd6fe;font-weight:700;">High Inbox Engagement &amp; Low Spam Risk</div>
+      <a href="https://wa.me/8801604712879" target="_blank" class="btn">Hire Web &amp; Email Specialist →</a>
+      <a href="https://mdarifmia-dev.github.io" target="_blank" class="btn" style="background:#2563eb;">Back to Portfolio</a>
+    </div>
+  </div>
+  <script>
+    function checkEmail() {
+      const txt = document.getElementById('subjText').value.trim();
+      const subs = parseInt(document.getElementById('listSize').value) || 0;
+      const len = txt.length;
+      let score = 95;
+      let status = 'Optimal Mobile Display';
+      if (len < 20) { score = 72; status = 'Too Short — Add Benefit'; }
+      else if (len > 60) { score = 76; status = 'Long — May Truncate on Mobile'; }
+      const opens = Math.round(subs * (score / 320));
+      document.getElementById('charLine').innerText = 'Subject Length: ' + len + ' chars (' + status + ') | Est. Opens: ' + opens.toLocaleString();
+      document.getElementById('scoreOut').innerText = score + ' / 100 Score';
+    }
+  </script>
+</body>
+</html>

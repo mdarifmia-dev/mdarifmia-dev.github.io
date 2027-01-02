@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Review & Local SEO Link Generator — Md. Arif Mia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #090d16; color: #f8fafc; padding: 24px 16px; }
+    .container { max-width: 780px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 18px; padding: 30px; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+    .badge { display: inline-block; background: #f59e0b; color: #1c1917; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
+    h1 { font-size: 26px; margin-bottom: 8px; }
+    p.sub { color: #9ca3af; font-size: 14px; margin-bottom: 20px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #d1d5db; }
+    input { width: 100%; background: #090d16; border: 1px solid #374151; color: #fff; padding: 12px; border-radius: 10px; margin-bottom: 14px; font-size: 14px; }
+    .res-box { background: linear-gradient(135deg, #451a03 0%, #090d16 100%); border: 1px solid #f59e0b; border-radius: 14px; padding: 22px; margin-top: 10px; }
+    .out { background: #090d16; border: 1px dashed #fbbf24; padding: 12px; border-radius: 8px; font-size: 13px; color: #fde68a; word-break: break-all; margin: 10px 0 14px; }
+    .btn { display: inline-block; background: #d97706; color: #fff; padding: 11px 20px; border-radius: 10px; text-decoration: none; font-weight: 700; border: none; cursor: pointer; font-size: 14px; margin-right: 8px; margin-top: 6px; }
+  </style>
+</head>
+<body onload="genReview()">
+  <div class="container">
+    <span class="badge">⭐ Local SEO &amp; Reputation Tool</span>
+    <h1>Google Review &amp; Customer Feedback Link Builder</h1>
+    <p class="sub">Boost your Local SEO ranking by generating a direct 5-star review &amp; WhatsApp feedback link for your business.</p>
+
+    <label>Business / Store Name</label>
+    <input type="text" id="bizName" value="ArifDev Web Studio" oninput="genReview()" />
+
+    <label>Google Place ID (or Business Search Query)</label>
+    <input type="text" id="placeId" value="ChIJN1t_tDeuEmsRUsoyG83frY4" oninput="genReview()" />
+
+    <div class="res-box">
+      <div style="font-size:13px;color:#fde68a;font-weight:700;">Direct 5-Star Google Review Link:</div>
+      <div class="out" id="revLink">https://search.google.com/local/writereview?placeid=ChIJN1t_tDeuEmsRUsoyG83frY4</div>
+      <button class="btn" onclick="copyRev()">Copy Review Link</button>
+      <a href="https://wa.me/8801604712879" target="_blank" class="btn" style="background:#16a34a;">Boost My Local SEO →</a>
+      <a href="https://mdarifmia-dev.github.io" target="_blank" class="btn" style="background:#2563eb;">Back to Portfolio</a>
+    </div>
+  </div>
+  <script>
+    function genReview() {
+      const pid = encodeURIComponent(document.getElementById('placeId').value.trim() || 'ChIJN1t_tDeuEmsRUsoyG83frY4');
+      document.getElementById('revLink').innerText = 'https://search.google.com/local/writereview?placeid=' + pid;
+    }
+    function copyRev() {
+      navigator.clipboard.writeText(document.getElementById('revLink').innerText);
+      alert('Direct Google Review Link Copied!');
+    }
+  </script>
+</body>
+</html>

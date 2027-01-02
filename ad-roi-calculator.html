@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facebook & Google Ad ROI & Lead Calculator — Md. Arif Mia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #090d16; color: #f8fafc; padding: 24px 16px; }
+    .container { max-width: 780px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 18px; padding: 30px; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+    .badge { display: inline-block; background: #06b6d4; color: #083344; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
+    h1 { font-size: 26px; margin-bottom: 8px; }
+    p.sub { color: #9ca3af; font-size: 14px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #d1d5db; }
+    input { width: 100%; background: #090d16; border: 1px solid #374151; color: #fff; padding: 12px; border-radius: 10px; margin-bottom: 12px; font-size: 14px; }
+    .res-box { background: linear-gradient(135deg, #164e63 0%, #090d16 100%); border: 1px solid #06b6d4; border-radius: 14px; padding: 22px; text-align: center; margin-top: 10px; }
+    .roas { font-size: 38px; font-weight: 800; color: #22d3ee; margin: 6px 0; }
+    .btn { display: inline-block; background: #16a34a; color: #fff; padding: 11px 22px; border-radius: 10px; text-decoration: none; font-weight: 700; margin: 14px 6px 0; font-size: 14px; }
+  </style>
+</head>
+<body onload="calcAdRoi()">
+  <div class="container">
+    <span class="badge">🎯 Paid Ads &amp; Funnel Analytics</span>
+    <h1>Facebook &amp; Google Ad ROI &amp; Lead Calculator</h1>
+    <p class="sub">Forecast your campaign leads, Cost Per Lead (CPL), total revenue, and Return on Ad Spend (ROAS).</p>
+
+    <div class="grid">
+      <div>
+        <label>Monthly Ad Budget ($ USD)</label>
+        <input type="number" id="adBudget" value="500" oninput="calcAdRoi()" />
+      </div>
+      <div>
+        <label>Average Cost Per Click — CPC ($)</label>
+        <input type="number" id="cpcVal" value="1.25" step="0.05" oninput="calcAdRoi()" />
+      </div>
+      <div>
+        <label>Landing Page Conversion Rate (%)</label>
+        <input type="number" id="lpConv" value="5" step="0.5" oninput="calcAdRoi()" />
+      </div>
+      <div>
+        <label>Average Customer Order Value ($)</label>
+        <input type="number" id="custVal" value="120" oninput="calcAdRoi()" />
+      </div>
+    </div>
+
+    <div class="res-box">
+      <div style="font-size:13px;color:#cffafe;" id="leadLine">Est. Leads: 20 | Cost Per Lead: $25.00 | Revenue: $2,400</div>
+      <div class="roas" id="roasOut">4.80x ROAS</div>
+      <div style="font-size:13px;color:#67e8f9;font-weight:700;">Projected Campaign Return on Ad Spend</div>
+      <a href="https://wa.me/8801604712879" target="_blank" class="btn">Build High-Converting Landing Page →</a>
+      <a href="https://mdarifmia-dev.github.io" target="_blank" class="btn" style="background:#2563eb;">Back to Portfolio</a>
+    </div>
+  </div>
+  <script>
+    function calcAdRoi() {
+      const budget = parseFloat(document.getElementById('adBudget').value) || 0;
+      const cpc = parseFloat(document.getElementById('cpcVal').value) || 1;
+      const conv = (parseFloat(document.getElementById('lpConv').value) || 0) / 100;
+      const val = parseFloat(document.getElementById('custVal').value) || 0;
+      const clicks = budget / cpc;
+      const leads = Math.round(clicks * conv);
+      const cpl = leads > 0 ? (budget / leads).toFixed(2) : '0.00';
+      const rev = leads * val;
+      const roas = budget > 0 ? (rev / budget).toFixed(2) : '0.00';
+      document.getElementById('leadLine').innerText = 'Est. Leads: ' + leads + ' | Cost Per Lead: $' + cpl + ' | Revenue: $' + rev.toLocaleString();
+      document.getElementById('roasOut').innerText = roas + 'x ROAS';
+    }
+  </script>
+</body>
+</html>
